@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bazar Castellani — Pedidos e Reservas</title>
+<style>
+  :root {
+    --bg: #FAF3E3; --surface: #F7F0DD; --ink: #2b2118; --ink-soft: #6f6152;
+    --border: #e3d5b8; --price-pop: #c8102e; --amber: #8a5a13; --ok: #2e7d32;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.7rem; margin: 6px 0 2px; font-weight: 600; }
+  .sub { color: var(--ink-soft); margin: 0 0 18px; font-size: 0.95rem; }
+  .gate, .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: var(--ink-soft); }
+  input[type="password"], input[type="search"], input[type="text"] {
+    width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 1rem; background: #fffdf6; color: var(--ink);
+  }
+  button {
+    font-family: inherit; cursor: pointer; border-radius: 999px; border: 1px solid var(--border);
+    padding: 9px 16px; font-size: 0.92rem; background: #fffdf6; color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: #fdf6e9; border-color: var(--ink); font-weight: 700; }
+  button.confirm { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 700; }
+  button.warn { background: #fdf6e9; border-color: var(--amber); color: var(--amber); font-weight: 700; }
+  .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .item { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fffdf6; }
+  .item-flex { display: flex; gap: 12px; }
+  .foto { width: 74px; height: 92px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex: none; background: var(--surface); }
+  .item-main { flex: 1; min-width: 0; }
+  .item .nome { font-weight: 700; font-size: 1.02rem; }
+  .item .meta { color: var(--ink-soft); font-size: 0.88rem; margin-top: 2px; }
+  .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+         text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; vertical-align: middle; }
+  .tag.reservada { background: var(--amber); }
+  .tag.vendida { background: var(--ink); }
+  .tag.disponivel { background: var(--ok); }
+  h2 { font-size: 1.15rem; margin: 22px 0 10px; }
+  .grupo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin: 18px 0 10px; }
+  .grupo-head .quem { font-weight: 700; font-size: 1.08rem; }
+  .grupo-head .tot { color: var(--ink-soft); font-size: 0.9rem; text-align: right; }
+  .entrega { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .entrega button { padding: 7px 12px; font-size: 0.85rem; }
+  .entrega button.on-pendente { background: var(--price-pop); border-color: var(--price-pop); color: #fff; font-weight: 700; }
+  .entrega button.on-entregue { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 700; }
+  .entrega button.on-enviada { background: #3a6ea5; border-color: #3a6ea5; color: #fff; font-weight: 700; }
+  .compradora-linha { display: flex; gap: 8px; margin-top: 10px; }
+  .compradora-linha input { flex: 1; padding: 8px 10px; font-size: 0.9rem; }
+  .compradora-linha button { padding: 8px 14px; font-size: 0.85rem; }
+  .err { color: var(--price-pop); font-weight: 700; }
+  .topbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .topbar input { flex: 1; }
+  .small { font-size: 0.85rem; color: var(--ink-soft); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bazar Castellani</h1>
+  <p class="sub">Pedidos, reservas e entregas — só você usa esta página. Guarde o endereço e a senha com você.</p>
+
+  <div class="gate" id="gate">
+    <label for="senha">Sua senha do bazar</label>
+    <input type="password" id="senha" autocomplete="current-password" placeholder="Digite a senha" />
+    <div class="row-btns">
+      <button class="primary" id="entrar" type="button">Entrar</button>
+    </div>
+    <p class="err" id="gateErr" hidden>Senha incorreta. Tente de novo.</p>
+  </div>
+
+  <div id="app" hidden>
+    <div class="topbar">
+      <input type="search" id="busca" placeholder="Buscar peça ou compradora…" />
+      <button id="atualizar" type="button">Atualizar</button>
+      <button id="sair" type="button">Sair</button>
+    </div>
+    <p class="small" id="resumo"></p>
+    <div id="listas"></div>
+  </div>
+</div>
+
+<script>
+  var SB_URL = "https://ekputyvvmqxozlbnccvo.supabase.co";
+  var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcHV0eXZ2bXF4b3psYm5jY3ZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjU5ODUsImV4cCI6MjExMjQwMTk4NX0.E13J74joFi_Yul2YgV8QL3yhriWGP4vEmkmBgNkMSgw";
+  var KEY = "bazar_admin_senha";
+  var PHOTO_EXT = {"bermuda-azul-royal": "webp", "bermuda-ciclista-branca": "jpg", "biblia-croco": "jpg", "blusa-ombro-vazado": "webp", "blusa-terracota": "jpg", "blusa-terracota-canelada": "webp", "blusa-trico-preta": "jpg", "body-choker-offwhite": "jpg", "body-choker-terracota": "jpg", "body-preto": "jpg", "body-terracota-frente-unica": "jpg", "brincos-dourados": "jpg", "brincos-dourados-curvos": "jpg", "brincos-dourados-flor": "jpg", "brincos-dourados-ondulados": "jpg", "brincos-dourados-ovais-cupula": "jpg", "brincos-dourados-redondos": "jpg", "calca-branca-alfaiataria": "jpg", "calca-cetim-terracota": "jpg", "calca-jeans-wide-leg-hering": "jpg", "calca-pantalona-bege": "jpg", "calca-pantalona-marrom": "jpg", "calca-pantalona-offwhite": "jpg", "colar-duplo": "jpg", "colar-riviera": "jpg", "colete-alfaiataria-preto": "jpg", "colete-blazer-preto": "jpg", "colete-lapela-preto": "jpg", "colete-longo-bege": "jpg", "conjunto-azul-acinzentado": "jpg", "conjunto-azul-claro": "jpg", "conjunto-brinco-pingente": "jpg", "conjunto-colar-brincos-laco": "jpg", "conjunto-fitness-rosa": "jpg", "conjunto-fitness-terracota": "webp", "conjunto-marinho": "webp", "conjunto-rosa-canelado": "webp", "conjunto-rose": "jpg", "conjunto-verde": "jpg", "conjunto-vermelho": "webp", "faixa-azul-clara": "jpg", "faixa-azul-estreita": "jpg", "faixa-azul-larga": "jpg", "faixa-preta-ricca": "jpg", "faixa-preta-riccafit": "jpg", "faixa-verde-agua": "jpg", "jaqueta-cortavento": "webp", "jaqueta-ziper-cropped": "webp", "legging-bordo": "webp", "legging-cinza": "webp", "legging-pink": "webp", "legging-terracota": "webp", "legging-verde-bolsos": "webp", "macacao-caramelo-fitness": "jpg", "macacao-marrom-fitness": "jpg", "macacao-marrom-tiras-fitness": "webp", "macacao-offwhite-linho": "jpg", "macacao-petroleo-fitness": "jpg", "macacao-verde-flare": "webp", "macaquinho-fitness-azul": "jpg", "macaquinho-fitness-preto": "webp", "oculos-grau-preto": "jpg", "oculos-preto": "jpg", "oculos-tartaruga": "webp", "pijama-nude": "webp", "regata-alcinha-branca": "webp", "regata-alcinha-preta": "webp", "regata-branca-hering": "jpg", "regata-tule-preta": "webp", "relogio-lince": "jpg", "saia-cetim-rosa-claro": "jpg", "saia-midi-rosa-pink": "jpg", "saia-organza-perolas": "jpg", "touca-cetim-preta": "jpg", "tule-bege-curta": "webp", "tule-branca": "webp", "tule-nude-longa": "webp", "tule-preta-curta": "webp", "tule-preta-longa": "webp", "vestido-amarelo-claro": "jpg", "vestido-branco-tomara-que-caia": "jpg", "vestido-chemise-preto": "jpg", "vestido-longo-branco": "jpg", "vestido-marrom-um-ombro": "jpg", "vestido-preto-faixa-branca": "jpg", "vestido-preto-gola-alta": "jpg", "vestido-preto-trico-canelado": "jpg", "vestido-rosa-camadas": "jpg", "vestido-salmao-gola-alta": "jpg", "vestido-turquesa-lacos": "jpg", "vestido-verde-canelado": "jpg"};
+  var itens = [];
+
+  function rpc(name, body) {
+    return fetch(SB_URL + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: {
+        "apikey": SB_ANON,
+        "Authorization": "Bearer " + SB_ANON,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body || {})
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t); });
+      return r.json();
+    });
+  }
+
+  function senha() { return sessionStorage.getItem(KEY) || ""; }
+  function fmt(v) { return "R$ " + Number(v).toFixed(2).replace(".", ","); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function foto(id) { return "fotos/" + id + "." + (PHOTO_EXT[id] || "webp"); }
+  function fmtData(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+  function restante(iso) {
+    if (!iso) return "";
+    var ms = new Date(iso).getTime() - Date.now();
+    if (ms <= 0) return "prazo vencido — volta sozinha pra vitrine";
+    var h = Math.floor(ms / 3600000), m = Math.round((ms % 3600000) / 60000);
+    return "faltam " + h + "h" + (m ? " " + m + "min" : "") + " (até " + fmtData(iso) + ")";
+  }
+
+  function itemSimples(p, botoes) {
+    var h = '<div class="item"><div class="item-flex">' +
+      '<img class="foto" src="' + foto(p.id) + '" alt="" loading="lazy" />' +
+      '<div class="item-main"><span class="nome">' + esc(p.nome) + '</span> ' +
+      '<span class="tag ' + p.status + '">' + p.status + '</span>' +
+      '<div class="meta">' + fmt(p.preco) +
+      (p.status === "reservada" ? " · reservada até " + fmtData(p.reserved_until) + " · " + restante(p.reserved_until) : "") +
+      '</div>' +
+      (p.cliente_nome ? '<div class="meta">\U0001F464 ' + esc(p.cliente_nome) + (p.cliente_fone ? ' \u00b7 <a href="https://wa.me/55' + p.cliente_fone.replace(/\D/g, "") + '" target="_blank" rel="noopener">' + esc(p.cliente_fone) + '</a>' : "") + '</div>' : "") +
+      '<div class="row-btns">';
+    botoes.forEach(function (b) {
+      h += '<button type="button" class="' + b.cls + '" data-acao="' + b.acao + '" data-id="' + p.id + '">' + b.label + '</button>';
+    });
+    return h + "</div></div></div></div>";
+  }
+
+  function grupoSimples(titulo, lista, botoes) {
+    if (!lista.length) return "";
+    var h = "<h2>" + titulo + " (" + lista.length + ")</h2>";
+    lista.forEach(function (p) { h += itemSimples(p, botoes); });
+    return h;
+  }
+
+  var ENTREGA_LABEL = { pendente: "Falta enviar", entregue: "Entregue", enviada: "Enviada" };
+
+  function itemVendida(p) {
+    var ent = p.entrega || "pendente";
+    var h = '<div class="item"><div class="item-flex">' +
+      '<img class="foto" src="' + foto(p.id) + '" alt="" loading="lazy" />' +
+      '<div class="item-main"><span class="nome">' + esc(p.nome) + '</span> ' +
+      '<span class="tag vendida">vendida</span>' +
+      '<div class="meta">' + fmt(p.preco) + ' · entrega: <strong>' + ENTREGA_LABEL[ent] + '</strong></div>' +
+      '<div class="entrega" role="group" aria-label="Entrega">';
+    ["pendente", "entregue", "enviada"].forEach(function (e) {
+      h += '<button type="button" data-entrega="' + e + '" data-id="' + p.id + '"' +
+           (ent === e ? ' class="on-' + e + '"' : "") + '>' + ENTREGA_LABEL[e] + '</button>';
+    });
+    h += '</div>' +
+      '<div class="compradora-linha"><input type="text" placeholder="Nome da compradora" value="' + esc(p.compradora || "") + '" data-compradora="' + p.id + '" />' +
+      '<button type="button" data-salvar-compradora="' + p.id + '">Salvar nome</button></div>' +
+      (p.cliente_nome ? '<div class="meta">\U0001F464 dados do pedido: ' + esc(p.cliente_nome) + (p.cliente_fone ? ' \u00b7 ' + esc(p.cliente_fone) : "") + '</div>' : "") +
+      '<div class="row-btns"><button type="button" class="warn" data-acao="reverter" data-id="' + p.id + '">Voltar para a vitrine</button></div>' +
+      "</div></div></div>";
+    return h;
+  }
+
+  function pedidosPorCompradora(ven) {
+    if (!ven.length) return "";
+    var grupos = {}, ordem = [];
+    ven.forEach(function (p) {
+      var k = (p.compradora || "").trim() || "Sem compradora definida";
+      if (!grupos[k]) { grupos[k] = []; ordem.push(k); }
+      grupos[k].push(p);
+    });
+    ordem.sort(function (a, b) {
+      if (a === "Sem compradora definida") return 1;
+      if (b === "Sem compradora definida") return -1;
+      return a.localeCompare(b);
+    });
+    var h = "<h2>Pedidos — por compradora (" + ven.length + " peças vendidas)</h2>";
+    ordem.forEach(function (k) {
+      var lista = grupos[k];
+      var total = lista.reduce(function (s, p) { return s + Number(p.preco); }, 0);
+      var feitas = lista.filter(function (p) { return (p.entrega || "pendente") !== "pendente"; }).length;
+      h += '<div class="grupo-head"><span class="quem">🛍️ ' + esc(k) + '</span>' +
+           '<span class="tot">' + lista.length + (lista.length === 1 ? " peça" : " peças") + " · " + fmt(total) +
+           "<br />entrega: " + feitas + " de " + lista.length + " concluída(s)</span></div>";
+      lista.forEach(function (p) { h += itemVendida(p); });
+    });
+    return h;
+  }
+
+  function ligarBotoes() {
+    document.querySelectorAll("[data-acao]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        btn.disabled = true;
+        rpc("admin_acao", { p_senha: senha(), p_id: btn.getAttribute("data-id"), p_acao: btn.getAttribute("data-acao") })
+          .then(function () { carregar(); })
+          .catch(function () { btn.disabled = false; alert("Não consegui agora. Toque em Atualizar e tente de novo."); });
+      });
+    });
+    document.querySelectorAll("[data-entrega]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        btn.disabled = true;
+        rpc("admin_definir", { p_senha: senha(), p_id: btn.getAttribute("data-id"), p_campo: "entrega", p_valor: btn.getAttribute("data-entrega") })
+          .then(function () { carregar(); })
+          .catch(function () { btn.disabled = false; alert("Não consegui agora. Toque em Atualizar e tente de novo."); });
+      });
+    });
+    document.querySelectorAll("[data-salvar-compradora]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-salvar-compradora");
+        var inp = document.querySelector('[data-compradora="' + id + '"]');
+        btn.disabled = true;
+        rpc("admin_definir", { p_senha: senha(), p_id: id, p_campo: "compradora", p_valor: inp ? inp.value : "" })
+          .then(function () { carregar(); })
+          .catch(function () { btn.disabled = false; alert("Não consegui agora. Toque em Atualizar e tente de novo."); });
+      });
+    });
+  }
+
+  function render() {
+    var q = (document.getElementById("busca").value || "").toLowerCase();
+    var lista = itens.filter(function (p) {
+      return !q || p.nome.toLowerCase().indexOf(q) !== -1 || (p.compradora || "").toLowerCase().indexOf(q) !== -1 || (p.cliente_nome || "").toLowerCase().indexOf(q) !== -1;
+    });
+    var res = lista.filter(function (p) { return p.status === "reservada"; });
+    var dis = lista.filter(function (p) { return p.status === "disponivel"; });
+    var ven = lista.filter(function (p) { return p.status === "vendida"; });
+    var falta = ven.filter(function (p) { return (p.entrega || "pendente") === "pendente"; }).length;
+    document.getElementById("resumo").textContent =
+      res.length + " reservada(s) aguardando pagamento · " + dis.length + " disponíve(is) · " +
+      ven.length + " vendida(s) · " + falta + " falta enviar/entregar";
+    document.getElementById("listas").innerHTML =
+      grupoSimples("Reservadas — aguardando o Pix", res, [
+        { acao: "confirmar", label: "Pix caiu — confirmar venda", cls: "confirm" },
+        { acao: "liberar", label: "Liberar peça", cls: "warn" }
+      ]) +
+      pedidosPorCompradora(ven) +
+      grupoSimples("Disponíveis", dis, [
+        { acao: "vender", label: "Marcar como vendida", cls: "" }
+      ]);
+    ligarBotoes();
+  }
+
+  function carregar() {
+    return rpc("admin_listar", { p_senha: senha() }).then(function (rows) {
+      itens = rows || [];
+      document.getElementById("gate").hidden = true;
+      document.getElementById("app").hidden = false;
+      render();
+    });
+  }
+
+  document.getElementById("entrar").addEventListener("click", function () {
+    var s = document.getElementById("senha").value.trim();
+    if (!s) return;
+    sessionStorage.setItem(KEY, s);
+    carregar().catch(function () {
+      document.getElementById("gateErr").hidden = false;
+      sessionStorage.removeItem(KEY);
+    });
+  });
+  document.getElementById("senha").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("entrar").click();
+  });
+  document.getElementById("atualizar").addEventListener("click", carregar);
+  document.getElementById("busca").addEventListener("input", render);
+  document.getElementById("sair").addEventListener("click", function () {
+    sessionStorage.removeItem(KEY);
+    location.reload();
+  });
+
+  if (senha()) carregar().catch(function () { sessionStorage.removeItem(KEY); });
+  setInterval(function () { if (senha() && !document.getElementById("app").hidden) carregar(); }, 30000);
+</script>
+</body>
+</html>

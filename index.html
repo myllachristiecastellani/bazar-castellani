@@ -1,0 +1,2797 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Bazar Castellani by Mylla Christie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- As fontes NÃO são carregadas com <link rel="stylesheet"> comum de
+         propósito: essa folha é render-blocking e, quando a conexão com o
+         Google Fonts demora ou trava (comum no navegador interno do WhatsApp),
+         o navegador segura a PRIMEIRA PINTURA e a página fica em branco.
+         A folha das fontes é injetada pelo script no fim do <body> com
+         media="print" (que nunca bloqueia a pintura) e só passa a valer
+         quando termina de baixar; sem ela, a página usa Georgia/system-ui. -->
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    </noscript>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6efe0;
+        --bg-soft: #fbf6ea;
+        --surface: #ffffff;
+        --ink: #2e2620;
+        --ink-soft: #8a7c6a;
+        --line: #eadfc6;
+        --gold: #a08c4e;
+        --gold-deep: #7d6c33;
+        --black: #221c15;
+        --wine-letter: #8a4b54;
+        --green: #1faa55;
+        --green-deep: #128c46;
+        --price-pop: #c8102e;
+        --shadow: 0 8px 24px rgba(122, 102, 51, 0.05);
+        --radius: 20px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font-family: inherit; cursor: pointer; }
+      img { display: block; max-width: 100%; }
+      .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+      /* ---------- Topo: pílulas de informação + retrato ---------- */
+      .topinfo { max-width: 1120px; margin: 0 auto; padding: 20px 20px 4px; }
+      .topinfo-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+      .info-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--bg-soft); border: 1px solid #ddd0b2; border-radius: 999px;
+        padding: 11px 20px; font-size: 0.95rem; font-weight: 500; color: var(--ink);
+        letter-spacing: 0.01em;
+      }
+      .info-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; }
+      .hero { max-width: 1120px; margin: 0 auto; padding: 16px 20px 0; }
+      .hero-photo { position: relative; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+      .hero-photo img {
+        width: 100%; height: min(78vh, 760px); min-height: 420px;
+        object-fit: cover; object-position: 50% 16%;
+      }
+      .hero-caption {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+        padding: 64px 30px 26px; color: #fdf6e9;
+        background: linear-gradient(transparent, rgba(28, 20, 10, 0.62));
+      }
+      .hero-caption .eyebrow {
+        margin: 0 0 8px; font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.34em; text-transform: uppercase; color: #e8d49c;
+      }
+      .hero-caption h1 {
+        font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600;
+        font-size: clamp(2.6rem, 6.5vw, 4.4rem); line-height: 1; margin: 0; letter-spacing: 0.01em;
+      }
+      .hero-caption .by {
+        font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+        font-size: clamp(1.2rem, 2.6vw, 1.6rem); color: #f3e3c2; margin: 6px 0 0;
+      }
+      .hero-lead {
+        max-width: 640px; margin: 0; padding: 18px 2px 2px;
+        font-size: 1rem; line-height: 1.65; color: var(--ink-soft);
+      }
+      @media (max-width: 760px) {
+        .topinfo { padding: 14px 16px 2px; }
+        .topinfo-pills { gap: 8px; }
+        .info-pill { padding: 9px 15px; font-size: 0.86rem; }
+        .hero { padding: 12px 16px 0; }
+        .hero-photo img { height: 62vh; min-height: 380px; object-position: 50% 14%; }
+        .hero-caption { padding: 52px 18px 18px; }
+        .hero-lead { padding: 14px 2px 0; font-size: 0.94rem; }
+      }
+
+      /* ---------- Barra de filtros fixa ---------- */
+      .filterbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .filterbar-in {
+        max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+        display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+      }
+      .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+      .pill {
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 999px; padding: 9px 20px;
+        font-weight: 600; font-size: 0.92rem; min-height: 42px; letter-spacing: 0.01em;
+      }
+      .pill.on { background: var(--black); border-color: var(--black); color: #fdf6e9; }
+      .search-input {
+        flex: 1 1 240px; max-width: 360px; min-width: 180px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 999px; padding: 11px 20px;
+        font-family: inherit; font-size: 0.95rem; min-height: 44px;
+        -webkit-appearance: none; appearance: none;
+      }
+      .search-input::placeholder { color: var(--ink-soft); }
+      .search-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+      .bag-btn {
+        display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto;
+        background: var(--black); color: #fdf6e9; border: none;
+        border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 0.95rem; min-height: 44px;
+      }
+      .bag-count {
+        background: var(--bg); color: var(--ink); border-radius: 999px;
+        min-width: 22px; height: 22px; padding: 0 6px;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 0.8rem; font-weight: 800;
+      }
+      @media (max-width: 760px) {
+        .filterbar-in { padding: 10px 12px; gap: 8px; }
+        .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; max-width: 100%; padding-bottom: 2px; }
+        .pills::-webkit-scrollbar { display: none; }
+        .pill { flex: 0 0 auto; padding: 7px 15px; min-height: 36px; font-size: 0.85rem; }
+        .search-input { flex: 1 1 auto; min-width: 0; max-width: none; min-height: 40px; padding: 9px 16px; font-size: 0.9rem; }
+        .bag-btn { min-height: 40px; padding: 9px 16px; font-size: 0.9rem; }
+      }
+
+      /* ---------- Seções ---------- */
+      .section-head {
+        max-width: 1120px; margin: 0 auto; padding: 46px 20px 2px;
+        display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+      }
+      .section-head h2 {
+        font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 4.6vw, 2.6rem);
+        font-weight: 600; margin: 0; color: var(--ink);
+      }
+      .section-count { color: var(--ink-soft); font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
+      .section-sub { max-width: 1120px; margin: 0 auto; padding: 6px 20px 4px; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.55; }
+      #pecas { scroll-margin-top: 84px; }
+      .no-results {
+        max-width: 1120px; margin: 0 auto; padding: 26px 20px 34px;
+        text-align: center; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.6;
+      }
+      .shelves-note {
+        max-width: 1120px; margin: 0 auto; padding: 26px 20px 34px;
+        text-align: center; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.6;
+      }
+      .shelves-note a { color: var(--gold-deep); font-weight: 700; }
+
+      /* ---------- Grades por categoria ---------- */
+      .shelf { max-width: 1120px; margin: 0 auto; padding: 26px 20px 4px; }
+      .shelf-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+        padding-bottom: 12px;
+      }
+      .shelf-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; font-weight: 600; margin: 0; }
+      .shelf-count { color: var(--ink-soft); font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+      .shelf-rail {
+        margin-bottom: 14px; height: 3px; border-radius: 999px; position: relative;
+        background: linear-gradient(180deg, #e8d49c 0%, #c3a65e 55%, #a8894a 100%);
+        box-shadow: 0 1px 2px rgba(122, 102, 51, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      }
+      .shelf-rail::before, .shelf-rail::after {
+        content: ""; position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+        transform: translateY(-50%);
+        background: radial-gradient(circle at 35% 30%, #f0d9a0, #bfa055 60%, #8f7434);
+        box-shadow: 0 1px 2px rgba(122, 102, 51, 0.2);
+      }
+      .shelf-rail::before { left: -5px; }
+      .shelf-rail::after { right: -5px; }
+      .grid {
+        display: grid; grid-template-columns: repeat(2, 1fr);
+        gap: 14px; padding-bottom: 22px;
+      }
+      @media (min-width: 900px) {
+        .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      }
+
+      /* ---------- Cartões de produto ---------- */
+      .card {
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px;
+        overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      }
+      .carousel { position: relative; background: var(--bg-soft); }
+      .track {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .track::-webkit-scrollbar { display: none; }
+      .track img {
+        flex: 0 0 100%; width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover;
+        scroll-snap-align: start; user-select: none; -webkit-user-drag: none;
+      }
+      .track img.fit-whole, .stacked img.fit-whole { object-fit: contain; }
+      .carousel img, .stacked img { cursor: zoom-in; }
+      .counter {
+        position: absolute; top: 12px; right: 12px; z-index: 3;
+        background: rgba(30, 22, 10, 0.62); color: #fff; font-size: 0.78rem; font-weight: 700;
+        padding: 5px 10px; border-radius: 999px;
+      }
+      .nav-arrow {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+        width: 38px; height: 38px; border-radius: 999px; border: none;
+        background: rgba(255,255,255,0.92); color: #3a2c14; font-size: 1.15rem; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      }
+      .nav-arrow.prev { left: 10px; } .nav-arrow.next { right: 10px; }
+      @media (hover: none) { .nav-arrow { display: none; } }
+      .stacked { position: relative; background: var(--bg-soft); display: flex; flex-direction: column; }
+      .stacked img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; }
+      .stacked .real-tag {
+        position: absolute; top: calc(50% + 10px); left: 12px; z-index: 3;
+        background: rgba(30, 22, 10, 0.68); color: #fff; font-size: 0.75rem; font-weight: 800;
+        letter-spacing: 0.05em; text-transform: uppercase;
+        padding: 6px 10px; border-radius: 999px;
+      }
+      .dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; gap: 6px; justify-content: center; z-index: 3; }
+      .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.55); transition: all .2s; }
+      .dot.on { background: #fff; width: 20px; }
+      .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .card-cat { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); }
+      .card-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.42rem; font-weight: 600; line-height: 1.16; margin: 0; color: var(--ink); }
+      .card-line { font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+      .card-meta { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1rem; color: var(--ink-soft); }
+      .card-desc { font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+      .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+      .price { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.65rem; font-weight: 700; color: var(--price-pop); line-height: 1; }
+      .price-note { font-size: 0.8rem; color: var(--ink-soft); }
+      .add-btn {
+        margin-top: 8px; width: 100%; border: none; border-radius: 999px;
+        background: var(--black); color: #fdf6e9; font-weight: 700; font-size: 0.97rem; letter-spacing: 0.02em;
+        padding: 13px; min-height: 48px;
+      }
+      .add-btn:active { background: #000; }
+      .add-btn.in-cart { background: var(--bg-soft); color: var(--ink); border: 1px solid var(--gold); }
+      .badge-vendida {
+        position: absolute; top: 12px; right: 12px; z-index: 4;
+        background: #1c1710; color: #fff; font-size: 0.8rem; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 7px 13px; border-radius: 999px; border: 1px solid #fff;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+      }
+      .card.sold .carousel .counter { display: none; }
+      .card.sold .track img, .card.sold .stacked img { filter: grayscale(0.35); }
+      .add-btn.sold-btn { background: #a79b84; color: #fff; cursor: not-allowed; opacity: 0.95; }
+      .add-btn.sold-btn:active { background: #a79b84; }
+      .badge-reservada { background: #8a5a13; }
+      .card.reserved .track img, .card.reserved .stacked img { filter: grayscale(0.25); }
+      .add-btn.reserved-btn { background: #c8a15c; color: #fff; cursor: not-allowed; opacity: 0.95; }
+      .add-btn.reserved-btn:active { background: #c8a15c; }
+      .add-btn:disabled { cursor: not-allowed; }
+      .offer-btn {
+        margin-top: 8px; width: 100%; border-radius: 999px;
+        background: transparent; color: var(--gold-deep);
+        border: 1.5px solid var(--gold);
+        font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em;
+        padding: 11px; min-height: 46px;
+      }
+      .offer-btn:active { background: var(--bg-soft); }
+      .offer-box {
+        margin-top: 10px; background: var(--bg-soft);
+        border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+      }
+      .offer-box[hidden] { display: none; }
+      .offer-label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+      .offer-row {
+        display: flex; align-items: center; gap: 6px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 0 12px;
+      }
+      .offer-row:focus-within { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+      .offer-prefix { font-weight: 800; color: var(--ink-soft); font-size: 0.95rem; }
+      .offer-input {
+        flex: 1; min-width: 0; border: none; background: transparent;
+        font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--ink);
+        padding: 10px 0; min-height: 44px; -webkit-appearance: none; appearance: none;
+      }
+      .offer-input:focus { outline: none; }
+      .offer-input::placeholder { color: var(--ink-soft); font-weight: 500; }
+      .offer-send {
+        margin-top: 10px; width: 100%; border: none; border-radius: 999px;
+        background: var(--green-deep); color: #fff;
+        font-weight: 800; font-size: 0.93rem; padding: 11px; min-height: 44px;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .offer-send:active { background: var(--green); }
+      .offer-note { margin: 9px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); text-align: center; }
+
+      /* ---------- Como funciona ---------- */
+      .how { max-width: 1120px; margin: 0 auto; padding: 8px 20px 4px; }
+      .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .how-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; box-shadow: var(--shadow);
+      }
+      .how-card .n {
+        font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; font-weight: 700;
+        color: var(--gold); line-height: 1;
+      }
+      .how-card h3 { margin: 10px 0 5px; font-size: 1rem; }
+      .how-card p { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft); }
+      .how-note {
+        margin-top: 16px; background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px 20px; text-align: center;
+        font-size: 0.98rem; font-weight: 600; line-height: 1.55; color: var(--ink);
+      }
+      @media (max-width: 760px) {
+        .how-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .how-card { padding: 14px; }
+        .how-card .n { font-size: 1.35rem; }
+        .how-card h3 { font-size: 0.92rem; margin: 7px 0 4px; }
+        .how-card p { font-size: 0.82rem; line-height: 1.45; }
+      }
+
+      /* ---------- Pagamento e retirada ---------- */
+      .pay-grid {
+        max-width: 1120px; margin: 0 auto; padding: 8px 20px 10px;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      }
+      @media (max-width: 720px) { .pay-grid { grid-template-columns: 1fr; } }
+      .pay-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; box-shadow: var(--shadow);
+      }
+      .pay-card h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.6rem; font-weight: 600; margin: 0 0 8px; }
+      .pay-card p, .pay-card li { font-size: 0.95rem; line-height: 1.6; color: var(--ink-soft); }
+      .pay-card ul { margin: 6px 0 0; padding-left: 18px; }
+      .pay-card strong { color: var(--ink); }
+      .pix-box { margin-top: 14px; }
+      .pix-holder { font-size: 1.08rem; color: var(--ink); margin: 2px 0 0; line-height: 1.45; }
+      .pix-row { display: flex; gap: 12px; align-items: stretch; }
+      .pix-key-box {
+        flex: 1 1 auto; min-width: 0;
+        background: var(--bg); border: 1.5px dashed var(--gold); border-radius: 12px;
+        padding: 15px 18px; display: flex; align-items: center;
+      }
+      .pix-key { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.05em; word-break: break-all; color: var(--ink); line-height: 1.15; }
+      .pix-help { font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); margin: 12px 0 0; }
+      .pix-help strong { color: var(--ink); }
+      .pix-drawer-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-weight: 600; color: var(--ink); }
+      .copy-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--black); color: #fdf6e9; border: none; border-radius: 999px;
+        padding: 11px 20px; font-weight: 700; font-size: 0.95rem; min-height: 44px;
+      }
+      .copy-btn-side {
+        border-radius: 12px; padding: 14px 24px; font-size: 1rem;
+        white-space: nowrap; justify-content: center; flex: 0 0 auto;
+      }
+      .copy-btn.copied { background: var(--green-deep); }
+      @media (max-width: 560px) {
+        .pix-row { flex-direction: column; }
+        .copy-btn-side { width: 100%; }
+        .pix-key { font-size: 1.35rem; }
+      }
+
+      /* ---------- Entrega e observação (sacola) ---------- */
+      .delivery-box { margin-top: 20px; }
+      .delivery-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+      .delivery-opt { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1.5px solid #e3d9c3; border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; cursor: pointer; }
+      .delivery-opt input { margin-top: 3px; accent-color: var(--gold); width: 18px; height: 18px; flex: 0 0 auto; }
+      .delivery-opt .do-name { font-weight: 700; color: var(--ink); font-size: 1rem; line-height: 1.3; }
+      .delivery-opt .do-sub { display: block; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; margin-top: 2px; }
+      .delivery-opt:has(input:checked) { border-color: var(--gold); background: #fffdf4; }
+      .obs-label { display: block; font-size: 0.82rem; letter-spacing: 0.08em; color: var(--ink-soft); margin: 16px 0 8px; font-weight: 700; }
+      .obs-input { width: 100%; box-sizing: border-box; border: 1.5px solid #e3d9c3; border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 0.95rem; color: var(--ink); background: #fff; min-height: 64px; resize: vertical; }
+      .obs-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+      /* ---------- Rodapé ---------- */
+      footer {
+        max-width: 1120px; margin: 0 auto; padding: 34px 20px 120px;
+        text-align: center; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65;
+      }
+      footer .fname { font-family: "Cormorant Garamond", Georgia, serif; color: var(--ink); font-size: 1.45rem; margin-bottom: 8px; }
+      footer .ask { font-weight: 800; color: var(--ink); font-size: 1rem; }
+      footer a.wa {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+        background: var(--black); color: #fdf6e9; text-decoration: none;
+        border-radius: 999px; padding: 11px 22px; font-weight: 800; min-height: 44px;
+      }
+      footer .unique { margin-top: 16px; font-weight: 700; color: var(--ink); }
+
+      /* ---------- Barra e gaveta da sacola ---------- */
+      .cart-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        padding: 10px 14px calc(10px + max(env(safe-area-inset-bottom, 0px), 0px));
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+        display: none;
+      }
+      .cart-bar.show { display: block; }
+      .cart-bar-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+      .cart-bar .tot { flex: 1; }
+      .cart-bar .tot small { display: block; color: var(--ink-soft); font-size: 0.8rem; }
+      .cart-bar .tot strong { font-size: 1.2rem; color: var(--price-pop); }
+      .view-cart-btn {
+        background: var(--black); color: #fdf6e9; border: none; border-radius: 999px;
+        padding: 13px 22px; font-weight: 800; font-size: 0.98rem; min-height: 48px;
+      }
+      .overlay {
+        position: fixed; inset: 0; background: rgba(30, 22, 10, 0.55); z-index: 60;
+        opacity: 0; pointer-events: none; transition: opacity .25s;
+      }
+      .overlay.open { opacity: 1; pointer-events: auto; }
+      .drawer {
+        position: fixed; top: 0; right: 0; bottom: 0; z-index: 61;
+        width: min(430px, 100vw); background: var(--bg-soft);
+        display: none; flex-direction: column; box-shadow: -12px 0 40px rgba(0,0,0,0.25);
+      }
+      .drawer.open { display: flex; animation: drawer-in .3s ease; }
+      .drawer.closing { display: flex; animation: drawer-out .3s ease; }
+      @keyframes drawer-in { from { transform: translateX(105%); } to { transform: translateX(0); } }
+      @keyframes drawer-out { from { transform: translateX(0); } to { transform: translateX(105%); } }
+      .drawer-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 18px; border-bottom: 1px solid var(--line);
+      }
+      .drawer-head h2 { font-family: "Cormorant Garamond", Georgia, serif; margin: 0; font-size: 1.6rem; font-weight: 600; }
+      .close-btn { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; width: 40px; height: 40px; font-size: 1.1rem; color: var(--ink); }
+      .drawer-body { flex: 1; overflow-y: auto; padding: 16px 18px; }
+      .empty-cart { text-align: center; color: var(--ink-soft); padding: 40px 10px; line-height: 1.6; }
+      .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .cart-item img { width: 64px; height: 80px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; }
+      .cart-item .ci-info { flex: 1; min-width: 0; }
+      .cart-item .ci-name { font-weight: 700; font-size: 0.95rem; line-height: 1.35; }
+      .cart-item .ci-price { color: var(--price-pop); font-weight: 800; margin-top: 3px; }
+      .remove-btn { background: none; border: none; color: var(--ink-soft); font-size: 0.85rem; text-decoration: underline; padding: 6px 2px; min-height: 36px; }
+      .drawer .pix-box { margin-top: 18px; }
+      .drawer-foot { border-top: 1px solid var(--line); padding: 16px 18px calc(16px + max(env(safe-area-inset-bottom, 0px), 0px)); background: var(--surface); }
+      .cart-alert {
+        display: flex; align-items: flex-start; gap: 12px;
+        background: #9c1f1f; color: #fff; border-radius: 16px;
+        padding: 18px 16px; margin-bottom: 16px;
+        box-shadow: 0 6px 18px rgba(156, 31, 31, 0.35);
+      }
+      .cart-alert svg { flex: 0 0 auto; margin-top: 2px; }
+      .cart-alert p { margin: 0; font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
+      .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+      .total-row span { color: var(--ink-soft); font-size: 0.95rem; }
+      .total-row strong { font-size: 1.45rem; color: var(--price-pop); }
+      .checkout-btn {
+        width: 100%; border: none; border-radius: 999px; min-height: 54px;
+        background: var(--black); color: #fdf6e9; font-weight: 800; font-size: 1.05rem;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        text-decoration: none;
+      }
+      .checkout-btn:active { background: #000; }
+      .checkout-btn.disabled { background: #a79b84; pointer-events: none; }
+      .checkout-note { font-size: 0.83rem; color: var(--ink-soft); text-align: center; margin: 10px 0 0; line-height: 1.5; }
+      .toast {
+        position: fixed; left: 50%; bottom: 92px; transform: translate(-50%, 20px); z-index: 80;
+        background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px;
+        font-size: 0.92rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all .25s;
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- Foto ampliada (tela cheia) ---------- */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 90;
+        background: rgba(24, 18, 10, 0.96);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .lightbox[hidden] { display: none; }
+      .lb-img { max-width: 100vw; max-height: calc(100dvh - 74px); object-fit: contain; }
+      .lb-close {
+        position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 2;
+        width: 46px; height: 46px; border-radius: 999px; border: none;
+        background: rgba(255, 255, 255, 0.94); color: #2e2620; font-size: 1.15rem;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+      .lb-arrow {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+        width: 48px; height: 48px; border-radius: 999px; border: none;
+        background: rgba(255, 255, 255, 0.94); color: #2e2620; font-size: 1.55rem; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+      .lb-arrow.prev { left: 12px; } .lb-arrow.next { right: 12px; }
+      .lb-bar {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+        padding: 12px 18px calc(14px + max(env(safe-area-inset-bottom, 0px), 0px));
+        display: flex; align-items: baseline; justify-content: center; gap: 12px;
+        color: #f6efe0; text-align: center; pointer-events: none;
+        background: linear-gradient(transparent, rgba(24, 18, 10, 0.55));
+      }
+      .lb-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.25rem; font-weight: 600; }
+      .lb-counter { font-size: 0.9rem; font-weight: 700; opacity: 0.85; white-space: nowrap; }
+
+      @media (max-width: 760px) {
+        .section-head { padding: 22px 16px 2px; }
+        .section-head h2 { font-size: 1.8rem; }
+        .section-sub { padding: 4px 16px 2px; font-size: 0.88rem; }
+        .shelf { padding: 16px 16px 2px; }
+        .shelf-head { padding-bottom: 10px; }
+        .shelf-title { font-size: 1.5rem; }
+        .grid { gap: 12px; padding-bottom: 18px; }
+        .card-body { padding: 14px 14px 16px; gap: 4px; }
+        .card-name { font-size: 1.18rem; }
+        .card-line { font-size: 0.86rem; }
+        .card-meta { font-size: 0.92rem; }
+        .card-desc { font-size: 0.85rem; line-height: 1.5; }
+        .price { font-size: 1.4rem; }
+        .add-btn { padding: 11px; font-size: 0.92rem; min-height: 44px; margin-top: 6px; }
+        .offer-btn { padding: 10px; font-size: 0.9rem; min-height: 42px; margin-top: 6px; }
+        .how { padding: 6px 16px 2px; }
+        .pay-grid { padding: 6px 16px 8px; }
+        footer { padding-left: 16px; padding-right: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .overlay, .toast { transition: none; }
+        .drawer.open, .drawer.closing { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topinfo">
+      <div class="topinfo-pills">
+        <span class="info-pill"><i></i><span id="piecesPill">91 peças únicas</span></span>
+        <span class="info-pill"><i></i>Tudo tamanho médio · veste 38</span>
+        <span class="info-pill"><i></i>Pagamento só no Pix</span>
+        <span class="info-pill"><i></i>Retirada no Riverside · Teresina e na Lafeme · Paraibano</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-photo">
+        <img src="img-e363c4989300.jpg" alt="Retrato de Mylla Christie, de suéter bege de gola alta com botões dourados, sentada em poltrona creme, dona do Bazar Castellani" />
+        <div class="hero-caption">
+          <p class="eyebrow">Bazar · Peças Únicas</p>
+          <h1>Bazar Castellani</h1>
+          <p class="by">by Mylla Christie</p>
+        </div>
+      </div>
+      <p class="hero-lead">Peças do meu closet, selecionadas com carinho — e cada uma é única: quando vende, não tem outra igual. Todas as peças são minhas, do meu closet: tamanho médio, vestem 38 — conforme a modelagem, umas vestem mais soltinhas e outras mais justinhas. Monte sua sacola aqui na loja, envie o pedido pelo WhatsApp e garanta a sua pagando no Pix.</p>
+    </section>
+
+    <div class="filterbar">
+      <div class="filterbar-in">
+        <div class="pills" id="pills" role="group" aria-label="Filtrar por categoria"></div>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar peça... ex.: saia, brinco, vestido" aria-label="Buscar peça" autocomplete="off" />
+        <button class="bag-btn" id="openCartTop" type="button" aria-label="Abrir a sacola">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+          Sacola
+          <span class="bag-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-head" id="pecas">
+      <h2>Peças do bazar</h2>
+      <span class="section-count" id="piecesCount">24 peças</span>
+    </div>
+    <p class="section-sub">Arraste as fotos do cartão para ver a peça no cabide e na modelo, de frente e de costas — assim você vê todos os ângulos antes de escolher.</p>
+
+    <main id="shelves">
+      <!-- Texto provisório: o script o substitui pelas prateleiras. Se o
+           script não rodar (navegador interno muito antigo), a cliente vê
+           esta explicação e o atalho para o WhatsApp em vez de página vazia. -->
+      <p class="shelves-note" id="shelvesNote">Carregando as peças… Se a vitrine não aparecer, toque para falar comigo no <a href="https://wa.me/5599982171707?text=Ol%C3%A1%2C%20Mylla!%20A%20vitrine%20do%20Bazar%20Castellani%20n%C3%A3o%20carregou%20para%20mim.">WhatsApp</a> que eu te mostro as peças por lá.</p>
+    </main>
+    <p class="no-results" id="noResults" hidden>Nenhuma peça encontrada com essa busca.<br />Tente outra palavra ou toque em “Todas” para ver a vitrine inteira.</p>
+
+    <div class="section-head">
+      <h2>Como funciona</h2>
+    </div>
+    <section class="how" aria-label="Como funciona">
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="n">01</div>
+          <h3>Escolha</h3>
+          <p>Escolha as peças que você amou e toque em “Quero essa” para montar sua sacola aqui na loja.</p>
+        </div>
+        <div class="how-card">
+          <div class="n">02</div>
+          <h3>Envie o pedido</h3>
+          <p>Finalize na sacola e o pedido chega prontinho no WhatsApp da Mylla, para ela confirmar com você.</p>
+        </div>
+        <div class="how-card">
+          <div class="n">03</div>
+          <h3>Pague</h3>
+          <p>Depois da confirmação, pague via Pix com a chave abaixo e envie o comprovante na conversa. Pagamento somente via Pix.</p>
+        </div>
+        <div class="how-card">
+          <div class="n">04</div>
+          <h3>Retire</h3>
+          <p>Retire no Riverside, em Teresina, ou na Lafeme, em Paraibano. Se preferir, a peça vai de moto Uber por sua conta.</p>
+        </div>
+      </div>
+      <p class="how-note">Cada peça é única e fica garantida para quem pagar primeiro. Se você pagar e a peça já tiver sido vendida, eu devolvo o seu dinheiro.</p>
+    </section>
+
+    <div class="section-head" id="regras">
+      <h2>Pagamento e retirada</h2>
+    </div>
+    <section class="pay-grid" aria-label="Pagamento e retirada">
+      <div class="pay-card">
+        <h3>Pix</h3>
+        <p class="pix-holder">Antonia Mylla Christie dos Santos Sousa · PicPay</p>
+        <div class="pix-box">
+          <div class="pix-row">
+            <div class="pix-key-box"><span class="pix-key">99982171707</span></div>
+            <button class="copy-btn copy-btn-side" type="button" data-copy-pix>
+              <span>Copiar chave</span>
+            </button>
+          </div>
+          <p class="pix-help">Pagamento <strong>somente via Pix</strong> — não trabalho com cartão. Depois que eu confirmar seu pedido no WhatsApp, pague com a chave acima e envie o comprovante na conversa.</p>
+        </div>
+      </div>
+      <div class="pay-card">
+        <h3>Retirada</h3>
+        <p>Combine o melhor ponto comigo pelo WhatsApp:</p>
+        <ul>
+          <li><strong>Riverside</strong> — Teresina (PI)</li>
+          <li><strong>Lafeme</strong> — Paraibano (MA)</li>
+          <li>Ou envio por <strong>moto Uber</strong>, por conta da cliente</li>
+        </ul>
+        <p>Sem reserva sem pagamento: a peça só fica garantida depois do Pix confirmado.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fname">Bazar Castellani by Mylla Christie</div>
+      <div class="ask">Dúvidas? Fala comigo:</div>
+      <a class="wa" href="https://wa.me/5599982171707" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.8-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.7 1.7-1.4.2-.7.2-1.2.1-1.4 0-.1-.2-.2-.5-.3z"/></svg>
+        WhatsApp (99) 98217-1707
+      </a>
+      <p class="unique">Peça única — quem pagar primeiro leva, sem reserva sem pagamento.</p>
+      Teresina · PI
+    </footer>
+
+    <!-- Barra da sacola (aparece com itens) -->
+    <div class="cart-bar" id="cartBar">
+      <div class="cart-bar-in">
+        <div class="tot">
+          <small id="barItems">0 itens no carrinho</small>
+          <strong id="barTotal">R$ 0,00</strong>
+        </div>
+        <button class="view-cart-btn" id="openCartBar" type="button">Ver sacola</button>
+      </div>
+    </div>
+
+    <!-- Gaveta da sacola -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Sacola de compras">
+      <div class="drawer-head">
+        <h2>Sua sacola</h2>
+        <button class="close-btn" id="closeCart" type="button" aria-label="Fechar a sacola">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cartItems"></div>
+        <div class="pix-box" id="drawerPix">
+          <div class="pix-drawer-title">Pix</div>
+          <p class="pix-holder">Antonia Mylla Christie dos Santos Sousa · PicPay</p>
+          <div class="pix-row">
+            <div class="pix-key-box"><span class="pix-key">99982171707</span></div>
+            <button class="copy-btn copy-btn-side" type="button" data-copy-pix>
+              <span>Copiar chave</span>
+            </button>
+          </div>
+        </div>
+        <div class="delivery-box" id="deliveryBox">
+          <p class="delivery-title">Seus dados (obrigatório)</p>
+          <label class="obs-label" for="nomeInput">NOME *</label>
+          <input class="obs-input" id="nomeInput" type="text" placeholder="Seu nome" autocomplete="given-name" />
+          <label class="obs-label" for="sobrenomeInput">SOBRENOME *</label>
+          <input class="obs-input" id="sobrenomeInput" type="text" placeholder="Seu sobrenome" autocomplete="family-name" />
+          <label class="obs-label" for="foneInput">SEU WHATSAPP (COM DDD) *</label>
+          <input class="obs-input" id="foneInput" type="tel" placeholder="Ex.: 99 99999-9999" autocomplete="tel" />
+          <p class="checkout-note" style="text-align:left;margin:4px 0 10px;">Precisamos do seu nome completo e do seu WhatsApp pra identificar a sua reserva. O botão de finalizar só libera com os três preenchidos.</p>
+          <p class="delivery-title">Entrega</p>
+          <label class="delivery-opt">
+            <input type="radio" name="entrega" value="Retirada na loja (Riverside Shopping, Teresina)" checked />
+            <span><span class="do-name">Retirada na loja</span><span class="do-sub">Riverside Shopping — Teresina/PI</span></span>
+          </label>
+          <label class="delivery-opt">
+            <input type="radio" name="entrega" value="Retirada na Lafemme (Paraibano)" />
+            <span><span class="do-name">Retirada na Lafemme</span><span class="do-sub">Paraibano/PI</span></span>
+          </label>
+          <label class="delivery-opt">
+            <input type="radio" name="entrega" value="Uber moto (busca no Riverside, a combinar)" />
+            <span><span class="do-name">Uber moto</span><span class="do-sub">Você pede o Uber moto por sua conta para buscar no Riverside — a combinar</span></span>
+          </label>
+          <label class="obs-label" for="obsInput">OBSERVAÇÃO (OPCIONAL)</label>
+          <textarea class="obs-input" id="obsInput" placeholder="Ex.: busco amanhã à tarde"></textarea>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <div class="cart-alert" role="alert">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <p>Mande o print do carrinho da sua compra no WhatsApp, juntamente com o comprovante, imediatamente após sua compra, para que a reserva possa ser feita.</p>
+        </div>
+        <div class="total-row"><span>Total</span><strong id="drawerTotal">R$ 0,00</strong></div>
+        <a class="checkout-btn disabled" id="checkoutBtn" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.8-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.7 1.7-1.4.2-.7.2-1.2.1-1.4 0-.1-.2-.2-.5-.3z"/></svg>
+          Finalizar pedido no WhatsApp
+        </a>
+        <p class="checkout-note">O pedido vai para o WhatsApp da Mylla já com o link da foto de cada peça — é só enviar a mensagem sem apagar nada. Ao concluir, suas peças ficam reservadas por 24 horas enquanto a Mylla confirma o pagamento.</p>
+      </div>
+    </aside>
+
+    <!-- Foto ampliada em tela cheia -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada da peça" hidden>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Fechar e voltar">✕</button>
+      <button class="lb-arrow prev" id="lbPrev" type="button" aria-label="Foto anterior">‹</button>
+      <img class="lb-img" id="lbImg" alt="" />
+      <button class="lb-arrow next" id="lbNext" type="button" aria-label="Próxima foto">›</button>
+      <div class="lb-bar">
+        <span class="lb-name" id="lbName"></span>
+        <span class="lb-counter" id="lbCounter"></span>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      /* ---------- Compatibilidade com navegadores internos antigos ----------
+         O link do bazar é aberto de dentro do WhatsApp/Instagram, cujo
+         navegador interno pode ser um WebView antigo, sem APIs que o Safari e
+         o Chrome atuais têm. Sem estes polyfills, uma única chamada ausente
+         lançava exceção, o script morria inteiro e a vitrine não montava. */
+      if (window.NodeList && !NodeList.prototype.forEach) {
+        NodeList.prototype.forEach = Array.prototype.forEach;
+      }
+      if (window.Element && !Element.prototype.closest) {
+        Element.prototype.closest = function (sel) {
+          var el = this;
+          while (el && el.nodeType === 1) {
+            if (el.matches(sel)) return el;
+            el = el.parentElement || el.parentNode;
+          }
+          return null;
+        };
+      }
+      if (window.Element && !Element.prototype.matches) {
+        Element.prototype.matches =
+          Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+      }
+
+      /* ---------- Fontes sem bloquear a página ----------
+         A folha do Google Fonts entra com media="print" e só vira "all"
+         quando termina de baixar. Folha com media="print" NUNCA segura a
+         pintura da página — nem mesmo quando é inserida durante a análise
+         do documento, que era o furo da tentativa anterior: em WebViews
+         internos (WhatsApp), uma folha comum inserida nesse momento é
+         tratada como bloqueadora e, se a conexão com o Google Fonts trava
+         na rede móvel, a página inteira fica branca com o carregador
+         girando. Com este truque, se a fonte baixar, ela entra; se travar
+         ou falhar, a loja aparece do mesmo jeito, com as fontes de
+         reserva (Georgia/system-ui), e nada fica esperando por ela. */
+      (function loadFonts() {
+        try {
+          var fl = document.createElement("link");
+          fl.rel = "stylesheet";
+          fl.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap";
+          fl.media = "print";
+          fl.onload = function () { fl.media = "all"; fl.onload = null; };
+          fl.onerror = function () {
+            fl.onload = null;
+            if (fl.parentNode) fl.parentNode.removeChild(fl);
+          };
+          document.getElementsByTagName("head")[0].appendChild(fl);
+        } catch (e) { /* sem fontes web, a página segue com as de reserva */ }
+      })();
+
+      var WHATSAPP = "5599982171707";
+      var PIX_KEY = "99982171707";
+
+      var PRODUCTS = [
+        {
+          id: "oculos-tartaruga",
+          name: "Óculos de sol aviador tartaruga",
+          category: "Óculos", tag: "Óculos",
+          size: "Médio · veste 38",
+          price: 30.00,
+          sold: true,
+          desc: "Usado, bem novinho, sem defeitos. Lentes marrons, armação em acetato tartaruga.",
+          photos: [
+            { src: "img-ed15f7cd8417.webp", alt: "Modelo usando o óculos de sol aviador tartaruga, de frente" },
+            { src: "img-0134336bbb24.webp", alt: "Óculos de sol aviador tartaruga sobre mesa de madeira, visto de frente" },
+            { src: "img-a824233fb8bb.webp", alt: "Óculos de sol aviador tartaruga visto por trás, mostrando as hastes" }
+          ]
+        },
+        {
+          id: "oculos-preto",
+          name: "Óculos de sol preto detalhe dourado",
+          category: "Óculos", tag: "Óculos",
+          size: "Médio · veste 38",
+          price: 29.90,
+          sold: true,
+          desc: "Usado, bem novinho, sem defeitos. Lentes escuras, armação preta com detalhe dourado.",
+          photos: [
+            { src: "img-fef5e78536e0.jpg", alt: "Modelo usando o óculos de sol preto, de frente" },
+            { src: "img-5a055cff920d.jpg", alt: "Modelo usando o óculos de sol preto, de lado" },
+            { src: "img-6c1598c55b54.jpg", alt: "Óculos de sol preto com detalhe dourado sobre mesa de madeira, visto de frente" },
+            { src: "img-44a1ec1c14fe.jpg", alt: "Óculos de sol preto visto por trás, com o detalhe dourado na haste" }
+          ]
+        },
+        {
+          id: "relogio-lince",
+          name: "Relógio Lince dourado mostrador azul",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 29.99,
+          sold: true,
+          desc: "Usado, em bom estado, com leves sinais de uso no dourado, como nas fotos. Mostrador azul, pulseira de metal dourada.",
+          photos: [
+            { src: "img-2fb9f2fb84cf.jpg", alt: "Relógio Lince dourado no pulso, visto de frente" },
+            { src: "img-88cc9a3efa9d.jpg", alt: "Relógio Lince dourado no pulso, visto de lado" },
+            { src: "img-b754d4951e48.jpg", alt: "Relógio Lince dourado de mostrador azul sobre mesa de madeira, visto de frente" },
+            { src: "img-40785eaf0099.jpg", alt: "Relógio Lince dourado de lado, mostrando o fecho da pulseira" }
+          ]
+        },
+        {
+          id: "brincos-dourados",
+          name: "Brincos dourados ovais",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 5.00,
+          sold: true,
+          desc: "Usado, com pequenas avarias, mas dá para usar normalmente. Par de brincos ovais em metal dourado espelhado.",
+          photos: [
+            { src: "img-6437305223db.jpg", alt: "Brinco dourado oval na orelha da modelo, visto de frente" },
+            { src: "img-48189cbe6a79.jpg", alt: "Brinco dourado oval na orelha da modelo, visto de lado" },
+            { src: "img-6688fa2042fb.jpg", alt: "Foto real do par de brincos dourados ovais sobre mesa de madeira, mostrando os sinais de uso da peça" },
+            { src: "img-2414c2dea5fb.jpg", alt: "Detalhe do brinco dourado oval de perto" }
+          ]
+        },
+        {
+          id: "brincos-dourados-curvos",
+          name: "Brincos dourados curvos",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 10.00,
+          sold: true,
+          desc: "Usado, com pequenas avarias, mas dá para usar normalmente. Par de brincos curvos em metal dourado espelhado.",
+          photos: [
+            { src: "img-8db3b265488c.jpg", alt: "Brinco dourado curvo na orelha, visto de frente" },
+            { src: "img-e89f6f954e19.jpg", alt: "Brinco dourado curvo na orelha, visto de lado" },
+            { src: "img-c037203ee1b2.jpg", alt: "Par de brincos dourados curvos sobre mesa de madeira, vistos de frente" },
+            { src: "img-7c7d1e24ca07.jpg", alt: "Detalhe dos brincos dourados curvos de lado, mostrando a curva e o pino" }
+          ]
+        },
+        {
+          id: "brincos-dourados-flor",
+          name: "Brincos dourados flor",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 20.00,
+          desc: "Usado. Brincos dourados em formato de flor com pétalas onduladas.",
+          photos: [
+            { src: "img-2fa1ba3bbce1.jpg", alt: "Brinco dourado flor na orelha da modelo, visto de frente" },
+            { src: "img-2494d1d0cf24.jpg", alt: "Brinco dourado flor na orelha da modelo, visto de lado" },
+            { src: "img-72d60307068c.jpg", alt: "Par de brincos dourados em formato de flor sobre mesa de madeira, vistos de frente" },
+            { src: "img-6c4acf9812a6.jpg", alt: "Detalhe do brinco dourado flor de perto, mostrando as pétalas onduladas" }
+          ]
+        },
+        {
+          id: "conjunto-brinco-pingente",
+          name: "Conjunto brinco e pingente dourado",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 20.00,
+          desc: "Usado. Conjunto com par de brincos e pingente dourados ovais com pedra branca no centro.",
+          photos: [
+            { src: "img-abb6b180202a.jpg", alt: "Brinco do conjunto dourado com pedra branca na orelha, visto de frente" },
+            { src: "img-4557e762fa54.jpg", alt: "Brinco do conjunto dourado com pedra branca na orelha, visto de lado" },
+            { src: "img-e3ca4cbe3467.jpg", alt: "Conjunto de brincos e pingente dourados ovais com pedra branca sobre mesa de madeira, vistos de frente" },
+            { src: "img-da76701dd6b5.jpg", alt: "Detalhe do conjunto dourado com pedra branca, mostrando o pingente" }
+          ]
+        },
+        {
+          id: "brincos-dourados-redondos",
+          name: "Brincos dourados redondos",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 10.00,
+      sold: true,
+          desc: "Usado. Brincos dourados redondos em formato de cúpula.",
+          photos: [
+            { src: "img-c985ce25fe29.jpg", alt: "Brinco dourado redondo na orelha, visto de frente" },
+            { src: "img-c29a64d2e8ee.jpg", alt: "Brinco dourado redondo na orelha, visto de lado" },
+            { src: "img-5e632e696ffc.jpg", alt: "Par de brincos dourados redondos em formato de cúpula sobre mesa de madeira, vistos de frente" },
+            { src: "img-d2740fc2de6a.jpg", alt: "Detalhe dos brincos dourados redondos de lado, mostrando o formato de cúpula" }
+          ]
+        },
+        {
+          id: "conjunto-colar-brincos-laco",
+          name: "Conjunto colar e brincos dourados laço",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 39.90,
+          desc: "Usado, com pequenas avarias, mas dá para usar normalmente. Conjunto com colar e par de brincos dourados em formato de laço.",
+          photos: [
+            { src: "img-011860e07ec9.jpg", alt: "Brinco dourado laço do conjunto na orelha, visto de frente" },
+            { src: "img-a9a68ff037fe.jpg", alt: "Colar dourado laço do conjunto no pescoço" },
+            { src: "img-84b6e2ab7d32.jpg", alt: "Conjunto de colar e brincos dourados em formato de laço sobre mesa de madeira, vistos de frente" },
+            { src: "img-f31d599d7002.jpg", alt: "Detalhe dos brincos dourados laço do conjunto, de perto" }
+          ]
+        },
+        {
+          id: "brincos-dourados-ovais-cupula",
+          name: "Brincos dourados ovais em cúpula",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 20.00,
+          desc: "Usado, com pequenas avarias, mas dá para usar normalmente. Par de brincos ovais em formato de cúpula, em metal dourado espelhado.",
+          photos: [
+            { src: "img-d48c4555dd7d.jpg", alt: "Brinco dourado oval em cúpula na orelha da modelo, visto de frente" },
+            { src: "img-e13d7bf6d136.jpg", alt: "Brinco dourado oval em cúpula na orelha da modelo, visto de lado" },
+            { src: "img-33484ac5b988.jpg", alt: "Par de brincos dourados ovais em cúpula sobre mesa de madeira, vistos de frente" },
+            { src: "img-3cc0fbf15011.jpg", alt: "Detalhe dos brincos dourados ovais em cúpula de lado, mostrando o formato" }
+          ]
+        },
+        {
+          id: "brincos-dourados-ondulados",
+          name: "Brincos dourados ondulados",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 20.00,
+          desc: "Usado. Brincos dourados em formato de disco ondulado com recorte em C.",
+          photos: [
+            { src: "img-6d94e24c5165.jpg", alt: "Brinco dourado ondulado na orelha da modelo, visto de frente" },
+            { src: "img-7ad5e60f13c8.jpg", alt: "Brinco dourado ondulado na orelha da modelo, visto de lado" },
+            { src: "img-7eacdd301c38.jpg", alt: "Par de brincos dourados ondulados em formato de disco com recorte em C sobre mesa de madeira, vistos de frente" },
+            { src: "img-28b2950da679.jpg", alt: "Detalhe dos brincos dourados ondulados de lado, mostrando o recorte em C" }
+          ]
+        },
+        {
+          id: "colar-riviera",
+          name: "Colar riviera dourado com zircônias",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 49.99,
+          desc: "Novinho, sem defeitos. Colar riviera dourado com zircônias redondas.",
+          photos: [
+            { src: "img-220b1ff29b12.jpg", alt: "Colar riviera dourado com zircônias no pescoço, visto de frente" },
+            { src: "img-3560fa318f87.jpg", alt: "Colar riviera dourado com zircônias no pescoço, visto de lado" },
+            { src: "img-03b4b8402e53.jpg", alt: "Colar riviera dourado com zircônias redondas sobre mesa de madeira, visto de frente" },
+            { src: "img-b1df8a22cc1c.jpg", alt: "Detalhe do colar riviera dourado, mostrando as zircônias e o fecho" }
+          ]
+        },
+        {
+          id: "colar-duplo",
+          name: "Colar duplo dourado",
+          category: "Joias", tag: "Joia",
+          size: "Médio · veste 38",
+          price: 20.00,
+          sold: true,
+          desc: "Usado. Colar duplo dourado com duas correntes em malha.",
+          photos: [
+            { src: "img-1193f1fec70f.jpg", alt: "Colar duplo dourado no pescoço, visto de frente, sem o fecho aparecendo" },
+            { src: "img-fed5f5410634.jpg", alt: "Colar duplo dourado no pescoço, visto de lado" },
+            { src: "img-3a3e495c3e90.jpg", alt: "Colar duplo dourado com duas correntes em malha sobre mesa de madeira, visto de frente" },
+            { src: "img-eb3e6d340fb4.jpg", alt: "Detalhe do colar duplo dourado, mostrando as correntes em malha e o fecho" }
+          ]
+        },
+        {
+          id: "biblia-croco",
+          name: "Bíblia Sagrada capa croco caramelo",
+          category: "Livros", tag: "Livro",
+          size: "Médio · veste 38",
+          price: 150.00,
+          desc: "Usada. Bíblia Sagrada Harpa Avivada e Corinhos, João Ferreira de Almeida Revista e Corrigida, Casa Publicadora Paulista, 2025. Capa de couro croco caramelo com corrente dourada, fecho e cantoneiras douradas.",
+          photos: [
+            { src: "img-5ab8906daa57.jpg", alt: "Bíblia Sagrada com capa de couro croco caramelo fechada, com corrente dourada, sobre mesa de madeira" },
+            { src: "img-ac5f63a3e017.jpg", alt: "Detalhe da capa croco caramelo da Bíblia, mostrando o fecho e a cantoneira dourada" },
+            { src: "img-c40b19d46b14.jpg", alt: "Folha de rosto da Bíblia Sagrada Harpa Avivada e Corinhos, João Ferreira de Almeida Revista e Corrigida, Casa Publicadora Paulista, 2025" },
+            { src: "img-ffb248198428.jpg", alt: "Páginas da Harpa Avivada abertas, com os hinos impressos" }
+          ]
+        },
+        {
+          id: "oculos-grau-preto",
+          name: "Óculos de grau preto haste dourada",
+          category: "Óculos", tag: "Óculos",
+          size: "Médio · veste 38",
+          price: 69.90,
+          desc: "Usado. Armação de óculos de grau, lente original sem grau, pronta para colocar o grau. Dá para usar normalmente. Armação preta com hastes douradas em losango.",
+          photos: [
+            { src: "img-e12399031f05.jpg", alt: "Modelo usando o óculos de grau preto com hastes douradas, de frente" },
+            { src: "img-dbf971c18545.jpg", alt: "Modelo usando o óculos de grau preto com hastes douradas, de lado" },
+            { src: "img-5c02c0c2acee.jpg", alt: "Óculos de grau preto com hastes douradas em losango sobre mesa de madeira, visto de frente" },
+            { src: "img-1b62e6c64932.jpg", alt: "Óculos de grau preto visto de frente e de verso na mesma foto, mostrando as hastes douradas em losango" }
+          ]
+        },
+        {
+          id: "macacao-caramelo-fitness",
+          name: "Macacão longo fitness caramelo",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 45.00,
+          desc: "Macacão longo de malha canelada, alças finas, decote reto, logo da marca no peito e recorte aberto nas costas. Valor original R$ 160.",
+          photos: [
+            { src: "img-6a464ce92667.jpg", alt: "Modelo vestindo o macacão longo fitness caramelo de malha canelada, de frente, em fundo bege" },
+            { src: "img-74656e2cf567.jpg", alt: "Modelo vestindo o macacão longo fitness caramelo, de costas, mostrando o recorte aberto nas costas" },
+            { src: "img-6d315d899259.jpg", alt: "Macacão longo fitness caramelo no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-6c2b4d98accf.jpg", alt: "Macacão longo fitness caramelo no cabide, visto de costas com o recorte aberto, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "macacao-marrom-fitness",
+          name: "Macacão longo fitness marrom",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 45.00,
+      sold: true,
+          desc: "Macacão longo de malha canelada, alças finas, decote reto, logo da marca no peito e recorte aberto nas costas. Valor original R$ 160.",
+          photos: [
+            { src: "img-5dfceb0f2400.jpg", alt: "Modelo vestindo o macacão longo fitness marrom de malha canelada, de frente, em fundo bege" },
+            { src: "img-9f1873d4e68c.jpg", alt: "Modelo vestindo o macacão longo fitness marrom, de costas, mostrando o recorte aberto nas costas" },
+            { src: "img-fda1f1f4c21b.jpg", alt: "Macacão longo fitness marrom no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-a536e73f48d1.jpg", alt: "Macacão longo fitness marrom no cabide, visto de costas com o recorte aberto, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "macacao-petroleo-fitness",
+          name: "Macacão longo fitness azul-petróleo",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 60.00,
+          desc: "Macacão longo fitness azul-petróleo de alças largas, decote redondo, bolsos laterais e recorte aberto nas costas com duas faixas horizontais. Valor original R$ 180.",
+          photos: [
+            { src: "img-7a68498ab91a.jpg", alt: "Modelo vestindo o macacão longo fitness azul-petróleo de alças largas e decote redondo, com a mão no bolso lateral, de frente, em fundo bege" },
+            { src: "img-4d8107acf8f5.jpg", alt: "Modelo vestindo o macacão longo fitness azul-petróleo, de costas, mostrando o recorte aberto nas costas com duas faixas horizontais" },
+            { src: "img-c90363251adf.jpg", alt: "Macacão longo fitness azul-petróleo no cabide, visto de frente com os bolsos laterais, pendurado em varão dourado" },
+            { src: "img-a02383400160.jpg", alt: "Macacão longo fitness azul-petróleo no cabide, visto de costas com o recorte aberto e as duas faixas horizontais, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "macaquinho-fitness-azul",
+          name: "Macaquinho fitness azul",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 45.00,
+          desc: "Macaquinho fitness azul de manga curta, decote quadrado com viés branco, vivos brancos nas laterais e recorte redondo aberto nas costas. Valor original R$ 160.",
+          photos: [
+            { src: "img-d221d5fc3ac8.jpg", alt: "Modelo vestindo o macaquinho fitness azul de manga curta com decote quadrado e viés branco, de frente, em fundo bege" },
+            { src: "img-d6f52a15216e.jpg", alt: "Modelo vestindo o macaquinho fitness azul, de costas, mostrando o recorte redondo aberto nas costas" },
+            { src: "img-8eb0a339ede0.jpg", alt: "Macaquinho fitness azul no cabide, visto de frente com os vivos brancos nas laterais, pendurado em varão dourado" },
+            { src: "img-3fe99d839b2a.jpg", alt: "Macaquinho fitness azul no cabide, visto de costas com o recorte redondo aberto, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "macaquinho-fitness-preto",
+          name: "Macaquinho fitness preto",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 45.00,
+          desc: "Manga curta, decote quadrado com viés branco e recorte redondo nas costas. Valor original R$ 160.",
+          photos: [
+            { src: "img-ecff5e64b872.webp", alt: "Modelo vestindo o macaquinho fitness preto de manga curta com decote quadrado e viés branco, de frente, em fundo bege" },
+            { src: "img-938369ebad24.webp", alt: "Modelo vestindo o macaquinho fitness preto, de costas, mostrando o recorte redondo aberto nas costas" },
+            { src: "img-7d449aea9685.webp", alt: "Macaquinho fitness preto no cabide, visto de frente com o decote quadrado e o viés branco, pendurado em varão dourado" },
+            { src: "img-f6b957ae9667.webp", alt: "Macaquinho fitness preto no cabide, visto de costas com o recorte redondo aberto, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "macacao-marrom-tiras-fitness",
+          name: "Macacão longo marrom de tiras",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 55.00,
+          desc: "Recorte redondo no peito, tiras nos ombros e costas cruzadas com logo RICCA FIT. Valor original R$ 170.",
+          photos: [
+            { src: "img-72bdc0c974cb.webp", alt: "Macacão longo marrom de tiras no cabide, visto de frente com o recorte redondo no peito, pendurado em varão dourado" },
+            { src: "img-d573f8353aa8.webp", alt: "Modelo vestindo o macacão longo marrom de tiras, de costas, mostrando as costas cruzadas com o logo RICCA FIT" },
+            { src: "img-4521345609dc.webp", alt: "Macacão longo marrom de tiras no cabide, visto de costas com as tiras cruzadas e o logo RICCA FIT, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "bermuda-ciclista-branca",
+          name: "Bermuda ciclista branca",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 10.00,
+          sold: true,
+          desc: "Bermuda ciclista fitness branca de cintura alta, com bolsos laterais e a marca Ricca Fit no cós das costas. Tem pequenas manchas discretas, que saem deixando de molho na água sanitária.",
+          photos: [
+            { src: "img-3de40c495c2d.jpg", alt: "Bermuda ciclista branca no cabide, vista de frente com os bolsos laterais, pendurada em varão dourado" },
+            { src: "img-4f8115f3e0c8.jpg", alt: "Modelo vestindo a bermuda ciclista branca de cintura alta com bolsos laterais, de frente, em fundo bege" },
+            { src: "img-90d4103b8bde.jpg", alt: "Modelo vestindo a bermuda ciclista branca, de costas, mostrando a marca Ricca Fit no cós" },
+            { src: "img-d026b7048e83.jpg", alt: "Bermuda ciclista branca no cabide, vista de costas com a marca Ricca Fit no cós, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-fitness-rosa",
+          name: "Conjunto fitness rosa",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 50.00,
+          sold: true,
+          desc: "Conjunto fitness rosa claro com top frente única e calça legging flare de cintura alta, com o logo da marca no cós das costas. Valor original R$ 269,90.",
+          photos: [
+            { src: "img-82f90b8e1f7c.jpg", alt: "Conjunto fitness rosa claro no cabide, visto de frente com o top frente única e a calça legging flare, pendurado em varão dourado" },
+            { src: "img-301a1ba43085.jpg", alt: "Modelo vestindo o conjunto fitness rosa claro com top frente única e calça legging flare de cintura alta, de frente, em fundo bege" },
+            { src: "img-4137ddbe3ed8.jpg", alt: "Modelo vestindo o conjunto fitness rosa claro, de costas, mostrando o logo da marca no cós da calça" },
+            { src: "img-00f2dde027f0.jpg", alt: "Conjunto fitness rosa claro no cabide, visto de costas com o logo da marca no cós da calça, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-fitness-terracota",
+          name: "Conjunto fitness terracota",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 65.00,
+          desc: "Top tomara-que-caia + calça flare de cintura alta. Valor original R$ 160.",
+          photos: [
+            { src: "img-1c4cdc820a18.webp", alt: "Modelo vestindo o conjunto fitness terracota com top tomara-que-caia e calça flare de cintura alta, de frente, em fundo bege" },
+            { src: "img-f728f0a282f9.webp", alt: "Modelo vestindo o conjunto fitness terracota com top tomara-que-caia e calça flare, de costas" },
+            { src: "img-361237ef0684.webp", alt: "Conjunto fitness terracota no cabide, visto de frente com o top tomara-que-caia e a calça flare, pendurado em varão dourado" },
+            { src: "img-a126d86cf284.webp", alt: "Conjunto fitness terracota no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "calca-pantalona-marrom",
+          name: "Calça pantalona marrom escuro",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 50.00,
+          desc: "Modelagem ampla. Valor original R$ 270.",
+          photos: [
+            { src: "img-f83be155de7c.jpg", alt: "Calça pantalona marrom escuro no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-ee401f8064f1.jpg", alt: "Modelo vestindo a calça pantalona marrom escuro, de cintura alta e pernas amplas, em fundo bege" },
+            { src: "img-30024739ac51.jpg", alt: "Calça pantalona marrom escuro no cabide, vista de costas com os bolsos traseiros, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-longo-branco",
+          name: "Vestido longo branco",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 40.00,
+      sold: true,
+          desc: "Longo e fluido, com laço nas costas. Valor original R$ 200.",
+          photos: [
+            { src: "img-f86ecc29d986.jpg", alt: "Vestido longo branco no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-988635d9ea1a.jpg", alt: "Modelo vestindo o vestido longo branco, longo e fluido, em fundo bege" },
+            { src: "img-5f358ebcc270.jpg", alt: "Vestido longo branco no cabide, visto de costas com o laço, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "touca-cetim-preta",
+          name: "Touca de cetim preta",
+          category: "Acessórios", tag: "Acessório",
+          size: "Médio · veste 38",
+          price: 2.00,
+          sold: true,
+          desc: "Usada. Touca de cetim preta para dormir, borda franzida.",
+          photos: [
+            { src: "img-9458ecef6ad5.jpg", alt: "Modelo deitada na cama usando a touca de cetim preta, com o cabelo todo protegido" },
+            { src: "img-0ea08fa4f9da.jpg", alt: "Modelo usando a touca de cetim preta, de costas" },
+            { src: "img-2654078167e0.webp", alt: "Detalhe da touca de cetim preta aberta sobre mesa de madeira, mostrando a borda franzida" }
+          ]
+        },
+        {
+          id: "faixa-verde-agua",
+          name: "Faixa fitness verde-água RICCA",
+          category: "Acessórios", tag: "Acessório",
+          size: "Médio · veste 38",
+          price: 10.00,
+          desc: "Usada. Faixa fitness verde-água com RICCA bordado em branco, para treinar.",
+          photos: [
+            { src: "img-513c0406b44e.jpg", alt: "Modelo usando a faixa fitness verde-água RICCA na cabeça, para treinar" }
+          ]
+        },
+        {
+          id: "faixa-preta-riccafit",
+          name: "Faixa fitness preta canelada RICCA FIT",
+          category: "Acessórios", tag: "Acessório",
+          size: "Médio · veste 38",
+          price: 10.00,
+          sold: true,
+          desc: "Usada. Faixa fitness preta canelada com RICCA FIT bordado em branco, para treinar.",
+          photos: [
+            { src: "img-aa1c5eccf335.jpg", alt: "Modelo usando a faixa fitness preta canelada RICCA FIT na cabeça, para treinar" }
+          ]
+        },
+        {
+          id: "faixa-azul-larga",
+          name: "Faixa fitness azul-marinho larga",
+          category: "Acessórios", tag: "Acessório",
+          size: "Médio · veste 38",
+          price: 10.00,
+          desc: "Usada. Faixa fitness azul-marinho larga, lisa, para treinar.",
+          photos: [
+            { src: "img-43488dc5bff8.jpg", alt: "Modelo usando a faixa fitness azul-marinho larga na cabeça, para treinar" }
+          ]
+        },
+        {
+          id: "faixa-azul-estreita",
+          name: "Faixa fitness azul-marinho estreita",
+          category: "Acessórios", tag: "Acessório",
+          size: "Médio · veste 38",
+          price: 10.00,
+          desc: "Usada. Faixa fitness azul-marinho estreita, lisa, para treinar.",
+          photos: [
+            { src: "img-aaafd25d114c.jpg", alt: "Modelo usando a faixa fitness azul-marinho estreita na cabeça, para treinar" }
+          ]
+        },
+        {
+          id: "faixa-preta-ricca",
+          name: "Faixa fitness preta RICCA",
+          category: "Acessórios", tag: "Acessório",
+          size: "Médio · veste 38",
+          price: 10, sold: true,
+          desc: "Usada. Faixa fitness preta lisa com RICCA bordado em branco, para treinar.",
+          photos: [
+            { src: "img-24ce9a63ab7d.jpg", alt: "Modelo usando a faixa fitness preta RICCA na cabeça, para treinar" }
+          ]
+        },
+        {
+          id: "faixa-azul-clara",
+          name: "Faixa fitness azul clara",
+          category: "Acessórios", tag: "Acessório",
+          size: "Médio · veste 38",
+          price: 10.00,
+          desc: "Usada. Faixa fitness azul clara, lisa, para treinar.",
+          photos: [
+            { src: "img-48243b3a8d9b.jpg", alt: "Modelo usando a faixa fitness azul clara na cabeça, para treinar" }
+          ]
+        },
+        {
+          id: "regata-branca-hering",
+          name: "Regata canelada branca Hering",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 20.00,
+          desc: "Valor original R$ 70.",
+          photos: [
+            { src: "img-558c49a8085f.jpg", alt: "Modelo vestindo a regata canelada branca Hering com pantalona bege de alfaiataria, salto fino e bolsinha neutra, em fundo bege" },
+            { src: "img-de3630f39e10.jpg", alt: "Regata canelada branca Hering no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-4e11873aee0e.jpg", alt: "Regata canelada branca Hering no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "colete-blazer-preto",
+          name: "Colete blazer preto",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 35.00, sold: true,
+          desc: "Valor original R$ 120.",
+          photos: [
+            { src: "img-11a4cd131500.jpg", alt: "Colete blazer preto no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-390a751ea940.jpg", alt: "Modelo vestindo o colete blazer preto, em fundo bege" },
+            { src: "img-aa81d445ff65.jpg", alt: "Colete blazer preto no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-rose",
+          name: "Conjunto rosé",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 140.00,
+          desc: "Novinho. Valor original R$ 400.",
+          photos: [
+            { src: "img-f3823c35cb1c.jpg", alt: "Conjunto rosé no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-2551a6993d45.jpg", alt: "Conjunto rosé no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-chemise-preto",
+          name: "Vestido chemise preto",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 35.00,
+          desc: "Pode ser usado como vestido ou aberto, como chemise. Valor original R$ 100.",
+          photos: [
+            { src: "img-2dd6791c9a1d.jpg", alt: "Vestido chemise preto no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-3380af71a07c.jpg", alt: "Modelo vestindo o vestido chemise preto, em fundo bege" },
+            { src: "img-69caa1bb2650.jpg", alt: "Vestido chemise preto no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "calca-pantalona-bege",
+          name: "Calça pantalona bege",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 45.00,
+          desc: "Valor original R$ 160.",
+          photos: [
+            { src: "img-914a63f0063d.jpg", alt: "Calça pantalona bege no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-1b8848899c3d.jpg", alt: "Modelo vestindo a calça pantalona bege, de barra longa cobrindo o peito do pé, em fundo bege" },
+            { src: "img-470c1b09f6b1.jpg", alt: "Calça pantalona bege no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-amarelo-claro",
+          name: "Vestido amarelo claro",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 30.00,
+          sold: true,
+          desc: "Valor original R$ 160.",
+          photos: [
+            { src: "img-3712393ae475.jpg", alt: "Vestido amarelo claro no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-72acc8c17019.jpg", alt: "Modelo vestindo o vestido amarelo claro, de salto alto, em fundo bege" },
+            { src: "img-e440b8ef0595.jpg", alt: "Vestido amarelo claro no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-branco-tomara-que-caia",
+          name: "Vestido branco tomara que caia",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 50.00, sold: true,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-92b31eb817a4.jpg", alt: "Modelo vestindo o vestido branco tomara que caia, em fundo bege" },
+            { src: "img-c4e2dd4f521f.jpg", alt: "Vestido branco tomara que caia no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-b8593b8aa626.jpg", alt: "Vestido branco tomara que caia no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "calca-jeans-wide-leg-hering",
+          name: "Calça jeans wide leg Hering",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 120.00,
+          desc: "Novíssima. Usada uma única vez. Valor original R$ 230.",
+          photos: [
+            { src: "img-2312c415cf71.jpg", alt: "Calça jeans wide leg Hering no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-a38b7409113e.jpg", alt: "Modelo vestindo a calça jeans wide leg Hering, em fundo bege" },
+            { src: "img-30a8baffe5fc.jpg", alt: "Calça jeans wide leg Hering no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "saia-midi-rosa-pink",
+          name: "Saia midi rosa pink",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 60.00,
+          desc: "Valor original R$ 260.",
+          photos: [
+            { src: "img-f7d72d7bc175.jpg", alt: "Saia midi rosa pink no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-81ba5209425b.jpg", alt: "Modelo vestindo a saia midi rosa pink, em fundo bege" },
+            { src: "img-2bbb047ea609.jpg", alt: "Saia midi rosa pink no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "blusa-terracota",
+          name: "Blusa terracota",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 60.00,
+          sold: true,
+          desc: "Usada uma única vez. Valor original R$ 220.",
+          photos: [
+            { src: "img-5e1aa4e933cb.jpg", alt: "Modelo vestindo a blusa terracota, em fundo bege" },
+            { src: "img-73c66eddf902.jpg", alt: "Blusa terracota no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-9370de6118eb.jpg", alt: "Blusa terracota no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "colete-longo-bege",
+          name: "Colete longo bege",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 60.00,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-87f1f5ac3dda.jpg", alt: "Colete longo bege no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-38774af50fe7.jpg", alt: "Modelo vestindo o colete longo bege, em fundo bege" },
+            { src: "img-1ca4d7621294.jpg", alt: "Colete longo bege no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-preto-trico-canelado",
+          name: "Vestido preto de tricô canelado",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 35.00,
+      sold: true,
+          desc: "Peça que vale muito a pena, qualidade grande no tecido. Pequenas avarias: precisa de um pontinho delicado em dois lugares. Valor original R$ 260.",
+          photos: [
+            { src: "img-b7f4bcb86fc3.jpg", alt: "Modelo vestindo o vestido preto de tricô canelado, em fundo bege" },
+            { src: "img-fa54062e7bf1.jpg", alt: "Vestido preto de tricô canelado no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-e1639f6ac559.jpg", alt: "Vestido preto de tricô canelado no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-azul-acinzentado",
+          name: "Conjunto azul acinzentado",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 130.00,
+          desc: "Valor original R$ 300.",
+          photos: [
+            { src: "img-5f5f56edef82.jpg", alt: "Modelo vestindo o conjunto azul acinzentado, em fundo bege" },
+            { src: "img-ce88e46b8403.jpg", alt: "Conjunto azul acinzentado no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-2d22b271444b.jpg", alt: "Conjunto azul acinzentado no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "body-choker-offwhite",
+          name: "Body gola choker off-white",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 35.00,
+          desc: "Valor original R$ 100.",
+          photos: [
+            { src: "img-d031c1ed0368.jpg", alt: "Body gola choker off-white no cabide, visto de costas, pendurado em varão dourado" },
+            { src: "img-969a39090458.jpg", alt: "Body gola choker off-white no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-a0e24467a990.jpg", alt: "Modelo vestindo o body gola choker off-white, em fundo bege" }
+          ]
+        },
+        {
+          id: "body-choker-terracota",
+          name: "Body gola choker terracota",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 35.00,
+          desc: "Valor original R$ 100.",
+          photos: [
+            { src: "img-39879672d9af.jpg", alt: "Body gola choker terracota no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-e466d4d03174.jpg", alt: "Modelo vestindo o body gola choker terracota, em fundo bege" },
+            { src: "img-3272b4533fb0.jpg", alt: "Body gola choker terracota no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "saia-cetim-rosa-claro",
+          name: "Saia longa de cetim rosa claro",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 40.00,
+          desc: "Valor original R$ 160.",
+          photos: [
+            { src: "img-1c319a024228.jpg", alt: "Modelo vestindo a saia longa de cetim rosa claro, em fundo bege" },
+            { src: "img-66d83fbb3e2d.jpg", alt: "Saia longa de cetim rosa claro no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-c2d12c41d461.jpg", alt: "Saia longa de cetim rosa claro no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "saia-organza-perolas",
+          name: "Saia branca de organza com pérolas",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 60.00,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-47d6ea091f24.jpg", alt: "Saia branca de organza com pérolas no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-b546a64b11bd.jpg", alt: "Modelo vestindo a saia branca de organza com pérolas, em fundo bege" },
+            { src: "img-60d3a3e63518.jpg", alt: "Saia branca de organza com pérolas no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-verde-canelado",
+          name: "Vestido verde canelado",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 45.00,
+          desc: "Valor original R$ 160.",
+          photos: [
+            { src: "img-07c69752503b.jpg", alt: "Vestido verde canelado no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-1f93e5edb772.jpg", alt: "Modelo vestindo o vestido verde canelado, em fundo bege" },
+            { src: "img-7f1635e4bd2b.jpg", alt: "Vestido verde canelado no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-salmao-gola-alta",
+          name: "Vestido longo canelado salmão gola alta",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 70.00,
+          desc: "Valor original R$ 330.",
+          photos: [
+            { src: "img-f96f611ec622.jpg", alt: "Modelo vestindo o vestido longo canelado salmão de gola alta, em fundo bege" },
+            { src: "img-719398d6fb25.jpg", alt: "Vestido longo canelado salmão de gola alta no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-3cc91aab3c19.jpg", alt: "Vestido longo canelado salmão de gola alta no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-preto-gola-alta",
+          name: "Vestido longo canelado preto gola alta",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 70.00,
+          desc: "Valor original R$ 330.",
+          photos: [
+            { src: "img-7af87432dde1.jpg", alt: "Modelo vestindo o vestido longo canelado preto de gola alta, em fundo bege" },
+            { src: "img-fa3ac2902d38.jpg", alt: "Vestido longo canelado preto de gola alta no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-f6b5bf191bef.jpg", alt: "Vestido longo canelado preto de gola alta no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "blusa-trico-preta",
+          name: "Blusa preta de tricô",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 30.00,
+          sold: true,
+          desc: "Valor original R$ 120.",
+          photos: [
+            { src: "img-3c114df2139f.jpg", alt: "Blusa preta de tricô no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-d8f4f33bcf62.jpg", alt: "Modelo vestindo a blusa preta de tricô, em fundo bege" },
+            { src: "img-bdb35f5492da.jpg", alt: "Blusa preta de tricô no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-marrom-um-ombro",
+          name: "Vestido marrom de um ombro só",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 70.00,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-c6bf13d54cd4.jpg", alt: "Modelo vestindo o vestido marrom de um ombro só, em fundo bege" },
+            { src: "img-30efa6b5f767.jpg", alt: "Vestido marrom de um ombro só no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-64e8ffc1855e.jpg", alt: "Vestido marrom de um ombro só no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "body-preto",
+          name: "Body preto",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 20.00,
+          desc: "Valor original R$ 70.",
+          photos: [
+            { src: "img-2d96451c45d4.jpg", alt: "Body preto no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-4f8b484399a2.jpg", alt: "Modelo vestindo o body preto, em fundo bege" },
+            { src: "img-27c4539c2930.jpg", alt: "Body preto no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "body-terracota-frente-unica",
+          name: "Body terracota frente única",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 25.00,
+          desc: "Valor original R$ 89,90.",
+          photos: [
+            { src: "img-021bd830d7bd.jpg", alt: "Modelo vestindo o body terracota frente única, em fundo bege" },
+            { src: "img-e80c2eb57673.jpg", alt: "Body terracota frente única no cabide, visto de frente, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-preto-faixa-branca",
+          name: "Vestido longo preto com faixa branca",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 90.00,
+          sold: true,
+          desc: "Valor original R$ 330.",
+          photos: [
+            { src: "img-9d70c9aecb7a.jpg", alt: "Vestido longo preto com faixa branca no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-1cbde74e40b2.jpg", alt: "Modelo vestindo o vestido longo preto com faixa branca, em fundo bege" },
+            { src: "img-d6fb5a00d793.jpg", alt: "Vestido longo preto com faixa branca no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "calca-cetim-terracota",
+          name: "Calça de cetim terracota",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 60.00,
+          desc: "Nunca foi usada. Valor original R$ 190.",
+          photos: [
+            { src: "img-9617ec05203f.jpg", alt: "Calça de cetim terracota no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-7ee7ec672385.jpg", alt: "Calça de cetim terracota no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-verde",
+          name: "Conjunto verde",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 90.00,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-8175397e9c09.jpg", alt: "Conjunto verde no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-745220ab4c22.jpg", alt: "Modelo vestindo o conjunto verde, em fundo bege" },
+            { src: "img-a1d141163603.jpg", alt: "Conjunto verde no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "colete-lapela-preto",
+          name: "Colete blazer preto de lapela",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 30.00,
+          desc: "Valor original R$ 70.",
+          photos: [
+            { src: "img-2b096c313748.jpg", alt: "Colete blazer preto de lapela no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-1673f9aa342e.jpg", alt: "Modelo vestindo o colete blazer preto de lapela, em fundo bege" },
+            { src: "img-f7c8fef2240f.jpg", alt: "Colete blazer preto de lapela no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "colete-alfaiataria-preto",
+          name: "Colete preto de alfaiataria",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 30.00,
+          desc: "Valor original R$ 120.",
+          photos: [
+            { src: "img-169f896c8682.jpg", alt: "Colete preto de alfaiataria no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-a06b03e9de8c.jpg", alt: "Modelo vestindo o colete preto de alfaiataria, em fundo bege" },
+            { src: "img-906f8259956f.jpg", alt: "Colete preto de alfaiataria no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-turquesa-lacos",
+          name: "Vestido azul-turquesa com laços nos ombros",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 90.00,
+          desc: "Valor original R$ 300.",
+          photos: [
+            { src: "img-861a2c397195.jpg", alt: "Vestido azul-turquesa com laços nos ombros no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-b79d73c392da.jpg", alt: "Modelo vestindo o vestido azul-turquesa com laços nos ombros, em fundo bege" },
+            { src: "img-62bbc5072a71.jpg", alt: "Vestido azul-turquesa com laços nos ombros no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "macacao-offwhite-linho",
+          name: "Macacão off-white de linho",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 60.00,
+          sold: true,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-c7be718be2e9.jpg", alt: "Modelo vestindo o macacão off-white de linho completo, em fundo bege" },
+            { src: "img-3114ab09c078.jpg", alt: "Macacão off-white de linho no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-65e3aad68568.jpg", alt: "Macacão off-white de linho no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "vestido-rosa-camadas",
+          name: "Vestido longo rosa de camadas",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 80.00,
+          desc: "Valor original R$ 230.",
+          photos: [
+            { src: "img-5b3ee69ae986.jpg", alt: "Modelo vestindo o vestido longo rosa de camadas, em fundo bege" },
+            { src: "img-9a0d2b64da6f.jpg", alt: "Vestido longo rosa de camadas no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-1d8e2b384e99.jpg", alt: "Vestido longo rosa de camadas no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "calca-branca-alfaiataria",
+          name: "Calça branca de alfaiataria",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 45.00,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-13d96444c1eb.jpg", alt: "Calça branca de alfaiataria no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-5adef1f78df4.jpg", alt: "Modelo vestindo a calça branca de alfaiataria, em fundo bege" },
+            { src: "img-69d91f1ece38.jpg", alt: "Calça branca de alfaiataria no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "calca-pantalona-offwhite",
+          name: "Calça pantalona off-white",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 40.00,
+          desc: "Valor original R$ 120.",
+          photos: [
+            { src: "img-2a6ea630a222.jpg", alt: "Calça pantalona off-white no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-bc2ecf322c49.jpg", alt: "Modelo vestindo a calça pantalona off-white, de barra longa cobrindo o peito do pé, em fundo bege" },
+            { src: "img-178783d5c6a9.jpg", alt: "Calça pantalona off-white no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-azul-claro",
+          name: "Conjunto azul claro",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 90.00,
+          desc: "Valor original R$ 220.",
+          photos: [
+            { src: "img-648cb6ac445e.jpg", alt: "Modelo vestindo o conjunto azul claro, em fundo bege" },
+            { src: "img-13dd32b87fe3.jpg", alt: "Conjunto azul claro no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-ffdcef059a59.jpg", alt: "Conjunto azul claro no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "legging-verde-bolsos",
+          name: "Legging verde com bolsos",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 40.00, sold: true,
+          desc: "Cintura alta, bolsos laterais nas coxas e logo RICCA FIT no cós. Valor original R$ 120.",
+          photos: [
+            { src: "img-643e46dfe3f4.webp", alt: "Modelo vestindo a legging verde com bolsos laterais, de frente, em fundo bege" },
+            { src: "img-380264eaa720.webp", alt: "Modelo vestindo a legging verde com bolsos, de costas, mostrando o logo RICCA FIT no cós" },
+            { src: "img-605e29ec6214.webp", alt: "Legging verde com bolsos no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-aaab5f3a85cd.webp", alt: "Legging verde com bolsos no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "legging-cinza",
+          name: "Legging cinza",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 40.00,
+          desc: "Cintura alta, tecido canelado com leve brilho e logo RICCA FIT no cós. Valor original R$ 120.",
+          photos: [
+            { src: "img-f6bc3fdc2c2b.webp", alt: "Modelo vestindo a legging cinza canelada de cintura alta, de frente, em fundo bege" },
+            { src: "img-234fc193e94e.webp", alt: "Modelo vestindo a legging cinza canelada, de costas, mostrando o logo RICCA FIT no cós" },
+            { src: "img-0f538a99695c.webp", alt: "Legging cinza canelada no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-c9cb6aa4e88d.webp", alt: "Legging cinza canelada no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-rosa-canelado",
+          name: "Conjunto fitness rosa canelado",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 60.00,
+          sold: true,
+          desc: "Top com alças cruzadas na frente + legging de cintura alta, tecido canelado. Valor original R$ 169,90.",
+          photos: [
+            { src: "img-07a7741b1023.webp", alt: "Modelo vestindo o conjunto fitness rosa canelado com top de alças cruzadas e legging de cintura alta, de frente, em fundo bege" },
+            { src: "img-22403fd0173b.webp", alt: "Modelo vestindo o conjunto fitness rosa canelado, de costas" },
+            { src: "img-d09953f035c7.webp", alt: "Conjunto fitness rosa canelado no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-0050224ffa75.webp", alt: "Conjunto fitness rosa canelado no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "macacao-verde-flare",
+          name: "Macacão longo verde flare",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 65.00,
+          desc: "Alças largas, decote reto, logo rica no peito e pernas flare. Valor original R$ 220.",
+          photos: [
+            { src: "img-ea0ceb230719.webp", alt: "Macacão longo verde flare no cabide, visto de frente com o logo rica no peito, pendurado em varão dourado" },
+            { src: "img-453cdb291f1a.webp", alt: "Modelo vestindo o macacão longo verde de alças largas e pernas flare, de frente, em fundo bege" },
+            { src: "img-dd8143a0ac1b.webp", alt: "Modelo vestindo o macacão longo verde flare, de costas" },
+            { src: "img-d707cbd53400.webp", alt: "Macacão longo verde flare no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-vermelho",
+          name: "Conjunto vermelho",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 45.00,
+          sold: true,
+          desc: "Top cropped de alças torcidas + legging de cintura alta. Valor original R$ 160.",
+          photos: [
+            { src: "img-095aaf109a57.webp", alt: "Modelo vestindo o conjunto vermelho com top cropped de alças torcidas e legging de cintura alta, de frente, em fundo bege" },
+            { src: "img-9d71ab57e647.webp", alt: "Modelo vestindo o conjunto vermelho, de costas" },
+            { src: "img-4ae3e432cf49.webp", alt: "Conjunto vermelho no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-cc6eed876ffa.webp", alt: "Conjunto vermelho no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "legging-terracota",
+          name: "Legging terracota",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 30.00, sold: true,
+          desc: "Cintura alta com cós largo e logo RICCA FIT atrás. Valor original R$ 89,99.",
+          photos: [
+            { src: "img-d4e239f33e61.webp", alt: "Modelo vestindo a legging terracota de cintura alta com cós largo, de frente, em fundo bege" },
+            { src: "img-7c6d9d6a5520.webp", alt: "Modelo vestindo a legging terracota, de costas, mostrando o logo RICCA FIT no cós" },
+            { src: "img-73334cc770f3.webp", alt: "Legging terracota no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-c5ae4b17a083.webp", alt: "Legging terracota no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "blusa-terracota-canelada",
+          name: "Blusa terracota canelada",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 35.00,
+          desc: "Regata canelada de decote redondo, frente igual às costas. Valor original R$ 90.",
+          photos: [
+            { src: "img-05620beedba4.webp", alt: "Modelo vestindo a blusa terracota canelada de decote redondo, de frente, em fundo bege" },
+            { src: "img-3d6b57892424.webp", alt: "Modelo vestindo a blusa terracota canelada, de costas" },
+            { src: "img-e1c3f950da68.webp", alt: "Blusa terracota canelada no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-10e501f1f076.webp", alt: "Blusa terracota canelada no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "conjunto-marinho",
+          name: "Conjunto azul-marinho",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 65.00, sold: true,
+          desc: "Top faixa lisa com logo rica + calça flare de cintura alta. Valor original R$ 160.",
+          photos: [
+            { src: "img-07a64d4481d9.webp", alt: "Modelo vestindo o conjunto azul-marinho com top faixa e calça flare de cintura alta, de frente, em fundo bege" },
+            { src: "img-5d864d2fd39a.webp", alt: "Modelo vestindo o conjunto azul-marinho, de costas" },
+            { src: "img-b4265c9f9acf.webp", alt: "Conjunto azul-marinho no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-57ab1587a154.webp", alt: "Conjunto azul-marinho no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        },
+        {
+          id: "legging-pink",
+          name: "Legging pink",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 35.00,
+          desc: "Cintura alta, tecido com brilho e recortes diagonais nas coxas. Valor original R$ 120.",
+          photos: [
+            { src: "img-f7e4fb3d3691.webp", alt: "Modelo vestindo a legging pink de cintura alta com recortes diagonais nas coxas, de frente, em fundo bege" },
+            { src: "img-a8268a3f6964.webp", alt: "Modelo vestindo a legging pink, de costas" },
+            { src: "img-be4e9cc65787.webp", alt: "Legging pink no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-4e877c638a58.webp", alt: "Legging pink no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "legging-cinza-mescla",
+          name: "Legging cinza mescla",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 35.00,
+          desc: "Bem novinha, sem defeitos. Cós alto e largo que modela a cintura, tecido mescla super confortável e comprimento inteiro.",
+          photos: [
+            { src: "img-5bbc0e8ee75b.webp", alt: "Legging cinza mescla em modelo fitness com top branco, vista de frente" },
+            { src: "img-5c208e7c7c0b.webp", alt: "Legging cinza mescla em modelo fitness com top branco, vista de costas" },
+            { src: "img-beae66a0655e.webp", alt: "Legging cinza mescla no cabide, vista de frente" },
+            { src: "img-bda2c01fc55a.webp", alt: "Legging cinza mescla no cabide, vista de costas" }
+          ]
+        },
+        {
+          id: "tule-branca",
+          name: "Blusa de tule branca",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 15.00,
+          sold: true,
+          desc: "Blusa de tule transparente de manga curta, para usar sobre o top. Valor original R$ 60.",
+          photos: [
+            { src: "img-dae106b343b0.webp", alt: "Modelo vestindo a blusa de tule branca transparente sobre o top, de frente, em fundo bege" },
+            { src: "img-37d2f8e2db28.webp", alt: "Modelo vestindo a blusa de tule branca, de costas" },
+            { src: "img-d570a8b4bd33.webp", alt: "Blusa de tule branca no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-c08fe3876b40.webp", alt: "Blusa de tule branca no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "legging-bordo",
+          name: "Legging bordô com bolsos",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 25.00, sold: true,
+          desc: "Cintura alta com bolsos laterais nas coxas. Valor original R$ 90.",
+          photos: [
+            { src: "img-3cc9d5a5e91b.webp", alt: "Modelo vestindo a legging bordô de cintura alta com bolsos laterais, de frente, em fundo bege" },
+            { src: "img-ceb747d064c9.webp", alt: "Modelo vestindo a legging bordô com bolsos, de costas" },
+            { src: "img-69326d183c2c.webp", alt: "Legging bordô com bolsos no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-814dcc2eecad.webp", alt: "Legging bordô com bolsos no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "regata-alcinha-branca",
+          name: "Regata branca de alcinha",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 9.00,
+          sold: true,
+          desc: "Regata básica de alcinhas finas, soltinha.",
+          photos: [
+            { src: "img-656a46853573.webp", alt: "Modelo vestindo a regata branca de alcinhas finas, de frente, em fundo bege" },
+            { src: "img-809812a544cd.webp", alt: "Modelo vestindo a regata branca de alcinha, de costas" },
+            { src: "img-26e4c2895689.webp", alt: "Regata branca de alcinha no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-bfb185d32351.webp", alt: "Regata branca de alcinha no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "regata-alcinha-preta",
+          name: "Regata preta de alcinha",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 9.00,
+          sold: true,
+          desc: "Regata básica de alcinhas finas, soltinha.",
+          photos: [
+            { src: "img-642609824c61.webp", alt: "Modelo vestindo a regata preta de alcinhas finas, de frente, em fundo bege" },
+            { src: "img-401882b02704.webp", alt: "Modelo vestindo a regata preta de alcinha, de costas" },
+            { src: "img-e539c5fe273d.webp", alt: "Regata preta de alcinha no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-cb6827bb4091.webp", alt: "Regata preta de alcinha no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "jaqueta-ziper-cropped",
+          name: "Jaqueta branca de zíper cropped",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 35.00,
+          sold: true,
+          desc: "Jaqueta cropped de manga longa em dry perfurado, zíper frontal e logo rica no peito. Tamanho M. Valor original R$ 70.",
+          photos: [
+            { src: "img-3b815ead8986.webp", alt: "Modelo vestindo a jaqueta branca cropped de zíper em dry perfurado, de frente, em fundo bege" },
+            { src: "img-6690e4318cec.webp", alt: "Modelo vestindo a jaqueta branca cropped de zíper, de costas" },
+            { src: "img-afd356f184aa.webp", alt: "Jaqueta branca cropped de zíper no cabide, vista de frente com o logo rica no peito, pendurada em varão dourado" },
+            { src: "img-c9992807ec92.webp", alt: "Jaqueta branca cropped de zíper no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "jaqueta-cortavento",
+          name: "Jaqueta cropped branca corta-vento",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 29.99,
+          sold: true,
+          desc: "Cropped com zíper, gola alta, barra e punhos franzidos e logo rica no peito. Valor original R$ 120.",
+          photos: [
+            { src: "img-acab8c5f8519.webp", alt: "Modelo vestindo a jaqueta cropped branca corta-vento de gola alta, de frente, em fundo bege" },
+            { src: "img-8dd0693ebd6b.webp", alt: "Modelo vestindo a jaqueta cropped branca corta-vento, de costas" },
+            { src: "img-4c6438f4512b.webp", alt: "Jaqueta cropped branca corta-vento no cabide, vista de frente com o logo rica no peito, pendurada em varão dourado" },
+            { src: "img-a5672373787d.webp", alt: "Jaqueta cropped branca corta-vento no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "tule-nude-longa",
+          name: "Blusa de tule nude manga longa",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 18.00, sold: true,
+          desc: "Blusa de tule transparente de manga longa, costas abertas, para usar sobre o top. Valor original R$ 60.",
+          photos: [
+            { src: "img-6cc2db384774.webp", alt: "Modelo vestindo a blusa de tule nude de manga longa sobre o top, de frente, em fundo bege" },
+            { src: "img-c9756b141c48.webp", alt: "Modelo vestindo a blusa de tule nude de manga longa, de costas, mostrando as costas abertas" },
+            { src: "img-146d744d0662.webp", alt: "Blusa de tule nude de manga longa no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-673aa87932a6.webp", alt: "Blusa de tule nude de manga longa no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "tule-preta-longa",
+          name: "Blusa de tule preta manga longa",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 18.00,
+          desc: "Blusa de tule transparente de manga longa, costas abertas, para usar sobre o top. Valor original R$ 60.",
+          photos: [
+            { src: "img-cc5c2e709dfb.webp", alt: "Modelo vestindo a blusa de tule preta de manga longa sobre o top, de frente, em fundo bege" },
+            { src: "img-5db83c13a670.webp", alt: "Modelo vestindo a blusa de tule preta de manga longa, de costas, mostrando as costas abertas" },
+            { src: "img-f8cf4300fa69.webp", alt: "Blusa de tule preta de manga longa no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-4ad43678abce.webp", alt: "Blusa de tule preta de manga longa no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "tule-bege-curta",
+          name: "Blusa de tule bege manga curta",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 15.00,
+          sold: true,
+          desc: "Blusa cropped de tule transparente de manga curta, para usar sobre o top. Valor original R$ 60.",
+          photos: [
+            { src: "img-ddb9f4e541b0.webp", alt: "Modelo vestindo a blusa cropped de tule bege sobre o top, de frente, em fundo bege" },
+            { src: "img-abf6108dd008.webp", alt: "Modelo vestindo a blusa cropped de tule bege, de costas" },
+            { src: "img-329a06475cf5.webp", alt: "Blusa cropped de tule bege no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-f02b0768d5f1.webp", alt: "Blusa cropped de tule bege no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "tule-preta-curta",
+          name: "Blusa de tule preta manga curta",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 15.00,
+          sold: true,
+          desc: "Blusa cropped de tule transparente de manga curta, para usar sobre o top. Valor original R$ 60.",
+          photos: [
+            { src: "img-6f84eb6c76b4.webp", alt: "Modelo vestindo a blusa cropped de tule preta sobre o top, de frente, em fundo bege" },
+            { src: "img-576848f4531f.webp", alt: "Modelo vestindo a blusa cropped de tule preta, de costas" },
+            { src: "img-5222b56b3ff8.webp", alt: "Blusa cropped de tule preta no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-35e65953e6bf.webp", alt: "Blusa cropped de tule preta no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "blusa-ombro-vazado",
+          name: "Blusa preta ombro vazado",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 15.00, sold: true,
+          desc: "Blusa dry perfurada com ombros vazados e logo Dama FIT no peito.",
+          photos: [
+            { src: "img-f5f821dc02aa.webp", alt: "Modelo vestindo a blusa preta de ombros vazados com logo Dama FIT no peito, de frente, em fundo bege" },
+            { src: "img-6efc282cf6c9.webp", alt: "Modelo vestindo a blusa preta de ombro vazado, de costas" },
+            { src: "img-ba74fb016268.webp", alt: "Blusa preta de ombro vazado no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-53fe341bbfef.webp", alt: "Blusa preta de ombro vazado no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "regata-tule-preta",
+          name: "Regata de tule preta",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 15.00,
+          desc: "Regata soltinha de tule transparente, para usar sobre o top. Valor original R$ 60.",
+          photos: [
+            { src: "img-51fdd5fd6f5c.webp", alt: "Modelo vestindo a regata de tule preta transparente sobre o top, de frente, em fundo bege" },
+            { src: "img-42d02fe49a07.webp", alt: "Modelo vestindo a regata de tule preta, de costas" },
+            { src: "img-16a36abdb80f.webp", alt: "Regata de tule preta no cabide, vista de frente, pendurada em varão dourado" },
+            { src: "img-429ca4ffd79a.webp", alt: "Regata de tule preta no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "bermuda-azul-royal",
+          name: "Bermuda azul royal",
+          category: "Fitness", tag: "Fitness",
+          size: "Médio · veste 38",
+          price: 10.00,
+          sold: true,
+          desc: "Bermuda ciclista de cintura alta com lacinho na frente do cós.",
+          photos: [
+            { src: "img-fb52f55d51c7.webp", alt: "Modelo vestindo a bermuda ciclista azul royal de cintura alta com lacinho na frente do cós, de frente, em fundo bege" },
+            { src: "img-c507f374fc76.webp", alt: "Modelo vestindo a bermuda ciclista azul royal, de costas" },
+            { src: "img-f2fde1036b28.webp", alt: "Bermuda ciclista azul royal no cabide, vista de frente com o lacinho no cós, pendurada em varão dourado" },
+            { src: "img-9a1326e61b28.webp", alt: "Bermuda ciclista azul royal no cabide, vista de costas, pendurada em varão dourado" }
+          ]
+        },
+        {
+          id: "pijama-nude",
+          name: "Pijama nude",
+          category: "Roupas", tag: "Roupa",
+          size: "Médio · veste 38",
+          price: 30.00, sold: true,
+          desc: "Conjunto de pijama: camiseta de manga curta com filete preto nas mangas + calça longa. Tecido macio e confortável.",
+          photos: [
+            { src: "img-99c732c638cd.webp", alt: "Modelo vestindo o pijama nude de camiseta de manga curta com filete preto e calça longa, em fundo bege" },
+            { src: "img-15d483e67daa.webp", alt: "Pijama nude no cabide, visto de frente, pendurado em varão dourado" },
+            { src: "img-bb68b72f4bb8.webp", alt: "Pijama nude no cabide, visto de costas, pendurado em varão dourado" }
+          ]
+        }
+      ];
+
+      var SHELF_ORDER = ["Roupas", "Fitness", "Joias", "Óculos", "Livros", "Acessórios"];
+      var PILL_ORDER = ["Roupas", "Fitness", "Joias", "Óculos", "Livros", "Acessórios"];
+
+      var cart = {}; // id -> true (peças únicas: 1 unidade de cada)
+
+      function fmt(v) {
+        return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+      function byId(id) { return document.getElementById(id); }
+      function productById(id) {
+        for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+        return null;
+      }
+      function cartIds() { return Object.keys(cart); }
+      var PHOTO_EXT = {"bermuda-azul-royal": "webp", "bermuda-ciclista-branca": "jpg", "biblia-croco": "jpg", "blusa-ombro-vazado": "webp", "blusa-terracota": "jpg", "blusa-terracota-canelada": "webp", "blusa-trico-preta": "jpg", "body-choker-offwhite": "jpg", "body-choker-terracota": "jpg", "body-preto": "jpg", "body-terracota-frente-unica": "jpg", "brincos-dourados": "jpg", "brincos-dourados-curvos": "jpg", "brincos-dourados-flor": "jpg", "brincos-dourados-ondulados": "jpg", "brincos-dourados-ovais-cupula": "jpg", "brincos-dourados-redondos": "jpg", "calca-branca-alfaiataria": "jpg", "calca-cetim-terracota": "jpg", "calca-jeans-wide-leg-hering": "jpg", "calca-pantalona-bege": "jpg", "calca-pantalona-marrom": "jpg", "calca-pantalona-offwhite": "jpg", "colar-duplo": "jpg", "colar-riviera": "jpg", "colete-alfaiataria-preto": "jpg", "colete-blazer-preto": "jpg", "colete-lapela-preto": "jpg", "colete-longo-bege": "jpg", "conjunto-azul-acinzentado": "jpg", "conjunto-azul-claro": "jpg", "conjunto-brinco-pingente": "jpg", "conjunto-colar-brincos-laco": "jpg", "conjunto-fitness-rosa": "jpg", "conjunto-fitness-terracota": "webp", "conjunto-marinho": "webp", "conjunto-rosa-canelado": "webp", "conjunto-rose": "jpg", "conjunto-verde": "jpg", "conjunto-vermelho": "webp", "faixa-azul-clara": "jpg", "faixa-azul-estreita": "jpg", "faixa-azul-larga": "jpg", "faixa-preta-ricca": "jpg", "faixa-preta-riccafit": "jpg", "faixa-verde-agua": "jpg", "jaqueta-cortavento": "webp", "jaqueta-ziper-cropped": "webp", "legging-bordo": "webp", "legging-cinza": "webp", "legging-pink": "webp", "legging-terracota": "webp", "legging-verde-bolsos": "webp", "macacao-caramelo-fitness": "jpg", "macacao-marrom-fitness": "jpg", "macacao-marrom-tiras-fitness": "webp", "macacao-offwhite-linho": "jpg", "macacao-petroleo-fitness": "jpg", "macacao-verde-flare": "webp", "macaquinho-fitness-azul": "jpg", "macaquinho-fitness-preto": "webp", "oculos-grau-preto": "jpg", "oculos-preto": "jpg", "oculos-tartaruga": "webp", "pijama-nude": "webp", "regata-alcinha-branca": "webp", "regata-alcinha-preta": "webp", "regata-branca-hering": "jpg", "regata-tule-preta": "webp", "relogio-lince": "jpg", "saia-cetim-rosa-claro": "jpg", "saia-midi-rosa-pink": "jpg", "saia-organza-perolas": "jpg", "touca-cetim-preta": "jpg", "tule-bege-curta": "webp", "tule-branca": "webp", "tule-nude-longa": "webp", "tule-preta-curta": "webp", "tule-preta-longa": "webp", "vestido-amarelo-claro": "jpg", "vestido-branco-tomara-que-caia": "jpg", "vestido-chemise-preto": "jpg", "vestido-longo-branco": "jpg", "vestido-marrom-um-ombro": "jpg", "vestido-preto-faixa-branca": "jpg", "vestido-preto-gola-alta": "jpg", "vestido-preto-trico-canelado": "jpg", "vestido-rosa-camadas": "jpg", "vestido-salmao-gola-alta": "jpg", "vestido-turquesa-lacos": "jpg", "vestido-verde-canelado": "jpg"};
+      function photoUrl(p) {
+        return "https://bazarcastellani.netlify.app/fotos/" + p.id + "." + (PHOTO_EXT[p.id] || "webp");
+      }
+      function cartTotal() {
+        return cartIds().reduce(function (sum, id) { return sum + productById(id).price; }, 0);
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var t = byId("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+      }
+
+      /* ---------- Oferta (lance pelo WhatsApp) ---------- */
+      function parseOffer(raw) {
+        if (!raw) return NaN;
+        var s = String(raw).replace(/[^\d.,]/g, "");
+        if (!s) return NaN;
+        if (s.indexOf(",") !== -1) s = s.replace(/\./g, "").replace(",", ".");
+        return parseFloat(s);
+      }
+      function sendOffer(p, input) {
+        var v = parseOffer(input.value);
+        if (!v || isNaN(v) || v <= 0) {
+          toast("Digite o valor da sua oferta");
+          input.focus();
+          return;
+        }
+        var lines = [
+          "Olá, Mylla! Quero fazer uma *oferta* por uma peça do *Bazar Castellani*:",
+          "",
+          "• Peça: " + p.name,
+          "• Preço no site: " + fmt(p.price),
+          "• Foto da peça: " + photoUrl(p),
+          "• *Minha oferta: " + fmt(v) + "*",
+          "",
+          "Você aceita? Aguardo sua resposta. Obrigada!",
+          "",
+          "⚠️ *Aviso:* eu sei que esta oferta *não reserva a peça*. Enquanto aguardo a sua resposta, outra pessoa pode comprar pelo preço do site — se isso acontecer e eu já tiver pago, recebo o meu dinheiro de volta."
+        ];
+        window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      }
+
+      /* ---------- Vitrine: grades por categoria ---------- */
+      var activeCat = "todas";
+      var query = "";
+
+      function normText(s) {
+        var t = String(s).toLowerCase();
+        /* String.normalize não existe em WebViews muito antigos; sem ele,
+           a busca perde só a tolerância a acentos, mas nada quebra. */
+        if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return t;
+      }
+
+      /* Linhazinha curta do cartão, no estilo da referência: a primeira
+         frase da descrição; se ela já disser tudo, usa o tamanho. */
+      function shortLine(p) {
+        var d = (p.desc || "").trim();
+        if (!d) return p.size;
+        var cut = d.search(/\. /);
+        var first = cut === -1 ? d : d.slice(0, cut + 1);
+        if (first.length <= 42 || cut === -1) return first;
+        var comma = first.lastIndexOf(", ", 46);
+        return (comma > 12 ? first.slice(0, comma) : first.slice(0, 44).trim()) + "…";
+      }
+
+      function buildCard(p) {
+          var card = document.createElement("article");
+          card.className = "card" + (p.sold ? " sold" : "");
+          card.setAttribute("data-cat", p.category);
+          card.setAttribute("data-id", p.id);
+          card.setAttribute("data-search", normText(p.name + " " + p.category + " " + p.tag + " " + p.desc));
+
+          var media;
+          if (p.layout === "stacked") {
+            var stackedImgs = p.photos.map(function (ph) {
+              return '<img src="' + ph.src + '" alt="' + ph.alt + '" loading="lazy" draggable="false" />';
+            }).join("");
+            media =
+              '<div class="stacked">' +
+                (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
+                stackedImgs +
+                '<span class="real-tag">Foto real da peça</span>' +
+              "</div>";
+          } else {
+            var slides = p.photos.map(function (ph) {
+              return '<img src="' + ph.src + '" alt="' + ph.alt + '" loading="lazy" draggable="false" />';
+            }).join("");
+            var dots = p.photos.map(function (_, i) {
+              return '<span class="dot' + (i === 0 ? " on" : "") + '"></span>';
+            }).join("");
+            var arrows = p.photos.length > 1
+              ? '<button class="nav-arrow prev" type="button" aria-label="Foto anterior">‹</button>' +
+                '<button class="nav-arrow next" type="button" aria-label="Próxima foto">›</button>'
+              : "";
+            var counter = p.photos.length > 1
+              ? '<span class="counter">1/' + p.photos.length + "</span>" : "";
+            media =
+              '<div class="carousel">' +
+                counter +
+                (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
+                '<div class="track">' + slides + "</div>" + arrows +
+                '<div class="dots">' + dots + "</div>" +
+              "</div>";
+          }
+
+          card.innerHTML =
+            media +
+            '<div class="card-body">' +
+              '<div class="card-cat">' + p.tag + " · Peça única</div>" +
+              '<h3 class="card-name">' + p.name + "</h3>" +
+              '<p class="card-line">' + shortLine(p) + "</p>" +
+              '<div class="card-meta">' + p.size + "</div>" +
+              '<p class="card-desc">' + p.desc + "</p>" +
+              '<div class="price-row"><span class="price">' + fmt(p.price) + '</span><span class="price-note">no Pix</span></div>' +
+              (p.sold
+                ? '<button class="add-btn sold-btn" type="button" disabled aria-disabled="true">Vendida — esgotada</button>'
+                : '<button class="add-btn" type="button" data-add="' + p.id + '">Quero essa</button>' +
+                  '<button class="offer-btn" type="button" data-offer-toggle="' + p.id + '" aria-expanded="false" aria-controls="offer-' + p.id + '">Fazer uma oferta</button>' +
+                  '<div class="offer-box" id="offer-' + p.id + '" hidden>' +
+                    '<label class="offer-label" for="offer-input-' + p.id + '">Quanto você quer pagar por essa peça?</label>' +
+                    '<div class="offer-row"><span class="offer-prefix">R$</span>' +
+                      '<input class="offer-input" id="offer-input-' + p.id + '" type="text" inputmode="decimal" placeholder="Ex.: 35,00" autocomplete="off" />' +
+                    "</div>" +
+                    '<button class="offer-send" type="button" data-offer-send="' + p.id + '">' +
+                      '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.8-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.7 1.7-1.4.2-.7.2-1.2.1-1.4 0-.1-.2-.2-.5-.3z"/></svg>' +
+                      "Enviar oferta" +
+                    "</button>" +
+                    '<p class="offer-note">A oferta vai para o WhatsApp da Mylla já com o link da foto da peça. Ela avalia e responde se aceita. Atenção: a oferta não reserva a peça — ela só sai da vitrine quando alguém finaliza a compra.</p>' +
+                  "</div>") +
+            "</div>";
+
+          var track = card.querySelector(".track");
+          if (track) {
+            var dotEls = card.querySelectorAll(".dot");
+            var counterEl = card.querySelector(".counter");
+            var currentIndex = function () {
+              return Math.round(track.scrollLeft / track.clientWidth);
+            };
+            var sync = function () {
+              var i = currentIndex();
+              dotEls.forEach(function (d, j) { d.classList.toggle("on", j === i); });
+              if (counterEl) counterEl.textContent = (i + 1) + "/" + p.photos.length;
+            };
+            var raf = null;
+            track.addEventListener("scroll", function () {
+              if (raf) return;
+              raf = requestAnimationFrame(function () { sync(); raf = null; });
+            }, { passive: true });
+            var prev = card.querySelector(".prev"), next = card.querySelector(".next");
+            if (prev) prev.addEventListener("click", function () {
+              var i = Math.max(0, currentIndex() - 1);
+              track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+            });
+            if (next) next.addEventListener("click", function () {
+              var i = Math.min(p.photos.length - 1, currentIndex() + 1);
+              track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+            });
+          }
+
+          card.querySelectorAll(".track img, .stacked img").forEach(function (img, idx) {
+            var fitCheck = function () {
+              // Foto mais alta que o quadro 3/4,2 do cartão: mostra inteira e centralizada, sem cortar topo nem base
+              if (img.naturalWidth && img.naturalHeight && img.naturalWidth / img.naturalHeight < 0.714) {
+                img.classList.add("fit-whole");
+              }
+            };
+            if (img.complete && img.naturalWidth) fitCheck();
+            else img.addEventListener("load", fitCheck);
+            var downX = 0, downY = 0;
+            img.addEventListener("pointerdown", function (e) { downX = e.clientX; downY = e.clientY; });
+            img.addEventListener("click", function (e) {
+              if (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10) return;
+              openLightbox(p, idx);
+            });
+          });
+
+          var offerToggle = card.querySelector("[data-offer-toggle]");
+          if (offerToggle) {
+            var offerBox = card.querySelector(".offer-box");
+            var offerInput = card.querySelector(".offer-input");
+            var offerSend = card.querySelector("[data-offer-send]");
+            offerToggle.addEventListener("click", function () {
+              var open = offerBox.hidden;
+              offerBox.hidden = !open;
+              offerToggle.setAttribute("aria-expanded", open ? "true" : "false");
+              offerToggle.textContent = open ? "Fechar oferta" : "Fazer uma oferta";
+              if (open) offerInput.focus();
+            });
+            offerSend.addEventListener("click", function () { sendOffer(p, offerInput); });
+            offerInput.addEventListener("keydown", function (e) {
+              if (e.key === "Enter") { e.preventDefault(); sendOffer(p, offerInput); }
+            });
+          }
+
+          return card;
+      }
+
+      /* Monta a vitrine de forma progressiva: a primeira prateleira entra na
+         hora (é o que a cliente vê ao abrir) e as demais entram em levas
+         logo em seguida. Antes, montar os 65 cartões de uma vez travava a
+         abertura em celulares fracos e navegadores internos. */
+      function buildShelves(done) {
+        var main = byId("shelves");
+        var note = byId("shelvesNote");
+        if (note && note.parentNode) note.parentNode.removeChild(note);
+        var groups = {};
+        PRODUCTS.forEach(function (p) {
+          if (p.sold) return;
+          if (!groups[p.category]) groups[p.category] = [];
+          groups[p.category].push(p);
+        });
+        /* Regra da vitrine: dentro de cada categoria, os cartões ficam
+           ordenados do menor preço para o maior (do mais barato para o
+           mais caro), de forma crescente — o item mais caro da categoria
+           fica por último, no final da prateleira. Itens vendidos
+           participam da ordenação pelo seu preço. */
+        Object.keys(groups).forEach(function (cat) {
+          groups[cat] = groups[cat].slice().sort(function (a, b) { return a.price - b.price; });
+        });
+        var queue = [];
+        SHELF_ORDER.forEach(function (cat) {
+          if (groups[cat]) queue.push(cat);
+        });
+        function buildOne(cat) {
+          var shelf = document.createElement("section");
+          shelf.className = "shelf";
+          var n = groups[cat].length;
+          shelf.innerHTML =
+            '<div class="shelf-head">' +
+              '<h3 class="shelf-title">' + cat + "</h3>" +
+              '<span class="shelf-count">' + n + (n === 1 ? " peça" : " peças") + "</span>" +
+            "</div>";
+          if (cat === "Roupas") {
+            var rail = document.createElement("div");
+            rail.className = "shelf-rail";
+            rail.setAttribute("aria-hidden", "true");
+            shelf.appendChild(rail);
+          }
+          var grid = document.createElement("div");
+          grid.className = "grid";
+          groups[cat].forEach(function (p) { grid.appendChild(buildCard(p)); });
+          shelf.appendChild(grid);
+          return shelf;
+        }
+        var i = 0;
+        function step() {
+          var limit = i === 0 ? 1 : 2; /* 1ª prateleira já; depois, 2 por vez */
+          var end = Math.min(queue.length, i + limit);
+          for (; i < end; i++) main.appendChild(buildOne(queue[i]));
+          if (i < queue.length) {
+            if (window.requestAnimationFrame) requestAnimationFrame(step);
+            else setTimeout(step, 30);
+          } else if (done) {
+            done();
+          }
+        }
+        step();
+      }
+
+      /* Depois de filtrar, ancora a página no título da vitrine, logo abaixo
+         da barra de filtros fixa. Sem isso, esconder as prateleiras acima da
+         posição atual encolhe a página e o navegador salta para o topo. */
+      function anchorToShelves() {
+        var head = byId("pecas");
+        var bar = document.querySelector(".filterbar");
+        var barH = bar ? bar.offsetHeight : 0;
+        var y = head.getBoundingClientRect().top + window.pageYOffset - barH - 6;
+        if (y < 0) y = 0;
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, y);
+        root.style.scrollBehavior = prev;
+      }
+
+      function buildPills() {
+        var wrap = byId("pills");
+        var items = [{ key: "todas", label: "Todas" }].concat(
+          PILL_ORDER.map(function (c) { return { key: c, label: c }; })
+        );
+        items.forEach(function (item) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill" + (item.key === activeCat ? " on" : "");
+          b.textContent = item.label;
+          b.setAttribute("data-cat-key", item.key);
+          b.addEventListener("click", function () {
+            activeCat = item.key;
+            wrap.querySelectorAll(".pill").forEach(function (el) {
+              el.classList.toggle("on", el.getAttribute("data-cat-key") === activeCat);
+            });
+            applyFilter();
+            anchorToShelves();
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      function applyFilter() {
+        var anyVisible = false;
+        var visibleTotal = 0;
+        document.querySelectorAll(".shelf").forEach(function (shelf) {
+          var visible = 0;
+          shelf.querySelectorAll(".card").forEach(function (card) {
+            var okCat = activeCat === "todas" || card.getAttribute("data-cat") === activeCat;
+            var okQ = !query || card.getAttribute("data-search").indexOf(query) !== -1;
+            var show = okCat && okQ;
+            card.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+          shelf.style.display = visible ? "" : "none";
+          if (visible) {
+            anyVisible = true;
+            visibleTotal += visible;
+          }
+        });
+        byId("noResults").hidden = anyVisible;
+        var totalV = PRODUCTS.filter(function (pp) { return !pp.sold; }).length;
+        byId("piecesCount").textContent =
+          visibleTotal + (visibleTotal === 1 ? " peça" : " peças") +
+          (visibleTotal === totalV ? " únicas" : " de " + totalV);
+      }
+
+      /* ---------- Sacola ---------- */
+      function renderCart() {
+        Object.keys(cart).forEach(function (id) {
+          var pr = productById(id);
+          if (pr && (pr.sold || pr.reserved)) delete cart[id];
+        });
+        var ids = cartIds();
+        var total = cartTotal();
+        byId("cartCount").textContent = ids.length;
+        byId("barItems").textContent = ids.length === 0
+          ? "Sacola vazia"
+          : ids.length + (ids.length === 1 ? " item na sacola" : " itens na sacola");
+        byId("barTotal").textContent = fmt(total);
+        byId("drawerTotal").textContent = fmt(total);
+        byId("cartBar").classList.toggle("show", ids.length > 0);
+
+        document.querySelectorAll("[data-add]").forEach(function (btn) {
+          var inCart = !!cart[btn.getAttribute("data-add")];
+          btn.textContent = inCart ? "✓ Na sacola — tocar para remover" : "Quero essa";
+          btn.classList.toggle("in-cart", inCart);
+        });
+
+        var box = byId("cartItems");
+        if (ids.length === 0) {
+          box.innerHTML = '<div class="empty-cart">Sua sacola está vazia.<br />Escolha uma peça na vitrine para começar.</div>';
+        } else {
+          box.innerHTML = ids.map(function (id) {
+            var p = productById(id);
+            return '<div class="cart-item">' +
+              '<img src="' + p.photos[0].src + '" alt="' + p.photos[0].alt + '" />' +
+              '<div class="ci-info"><div class="ci-name">' + p.name + '</div>' +
+              '<div class="ci-price">' + fmt(p.price) + "</div>" +
+              '<button class="remove-btn" type="button" data-remove="' + id + '">Remover</button></div></div>';
+          }).join("");
+          box.querySelectorAll("[data-remove]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              delete cart[btn.getAttribute("data-remove")];
+              renderCart();
+            });
+          });
+        }
+
+        var btn = byId("checkoutBtn");
+        if (ids.length === 0) {
+          btn.classList.add("disabled");
+          btn.removeAttribute("href");
+        } else {
+          var lines = ["Olá, Mylla! Quero comprar no *Bazar Castellani*:", ""];
+          ids.forEach(function (id) {
+            var p = productById(id);
+            lines.push("• " + p.name + " — " + fmt(p.price));
+            lines.push("Foto da peça: " + photoUrl(p));
+          });
+          var entregaSel = document.querySelector('input[name="entrega"]:checked');
+          var obsEl = byId("obsInput");
+          var obsTxt = obsEl ? obsEl.value.trim() : "";
+          var nomeEl = byId("nomeInput");
+          var sobEl = byId("sobrenomeInput");
+          var foneEl = byId("foneInput");
+          var nomeTxt = nomeEl ? nomeEl.value.trim() : "";
+          var sobTxt = sobEl ? sobEl.value.trim() : "";
+          var foneTxt = foneEl ? foneEl.value.trim() : "";
+          var dadosOk = nomeTxt.length >= 2 && sobTxt.length >= 2 && foneTxt.replace(/\D/g, "").length >= 10;
+          if (dadosOk) lines.splice(2, 0, "Nome: " + nomeTxt + " " + sobTxt, "Meu WhatsApp: " + foneTxt, "");
+          lines.push("", "*Total: " + fmt(total) + "*");
+          if (entregaSel) lines.push("", "Entrega: " + entregaSel.value);
+          if (obsTxt) lines.push("Observação: " + obsTxt);
+          lines.push("", "Aguardo sua confirmação para pagar via Pix. Obrigada!");
+          if (dadosOk) {
+            btn.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+            btn.classList.remove("disabled");
+          } else {
+            btn.classList.add("disabled");
+            btn.removeAttribute("href");
+          }
+        }
+      }
+
+      var drawerTimer = null;
+      function openCart() {
+        var d = byId("drawer");
+        clearTimeout(drawerTimer);
+        d.classList.remove("closing");
+        d.classList.add("open");
+        byId("overlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeCart() {
+        var d = byId("drawer");
+        if (!d.classList.contains("open")) return;
+        d.classList.remove("open");
+        byId("overlay").classList.remove("open");
+        document.body.style.overflow = "";
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("closing");
+        clearTimeout(drawerTimer);
+        drawerTimer = setTimeout(function () { d.classList.remove("closing"); }, 300);
+      }
+
+      /* ---------- Foto ampliada (tela cheia) ---------- */
+      var lb = { photos: [], index: 0 };
+      function updateLightbox() {
+        var ph = lb.photos[lb.index];
+        if (!ph) return;
+        var img = byId("lbImg");
+        img.src = ph.src;
+        img.alt = ph.alt;
+        byId("lbCounter").textContent = (lb.index + 1) + "/" + lb.photos.length;
+        var multi = lb.photos.length > 1;
+        byId("lbPrev").style.display = multi ? "" : "none";
+        byId("lbNext").style.display = multi ? "" : "none";
+      }
+      function openLightbox(p, index) {
+        lb.photos = p.photos;
+        lb.index = index;
+        byId("lbName").textContent = p.name;
+        updateLightbox();
+        byId("lightbox").hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        if (byId("lightbox").hidden) return;
+        byId("lightbox").hidden = true;
+        document.body.style.overflow = "";
+      }
+      function lbStep(d) {
+        var n = lb.photos.length;
+        if (n < 2) return;
+        lb.index = (lb.index + d + n) % n;
+        updateLightbox();
+      }
+
+      /* ---------- Copiar Pix ---------- */
+      function copyPix(btn) {
+        function done() {
+          var label = btn.querySelector("span");
+          var old = label.textContent;
+          label.textContent = "Chave copiada!";
+          btn.classList.add("copied");
+          toast("Chave Pix copiada: " + PIX_KEY);
+          setTimeout(function () { label.textContent = old; btn.classList.remove("copied"); }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(PIX_KEY).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = PIX_KEY;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { toast("Chave Pix: " + PIX_KEY); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      /* ---------- Eventos ---------- */
+      document.addEventListener("click", function (e) {
+        var add = e.target.closest("[data-add]");
+        if (add) {
+          var id = add.getAttribute("data-add");
+          var prod = productById(id);
+          if (prod && prod.sold) { toast("Esta peça já foi vendida"); return; }
+          if (prod && prod.reserved) { toast("Esta peça está reservada no momento"); return; }
+          if (cart[id]) { delete cart[id]; toast("Peça removida da sacola"); }
+          else { cart[id] = true; toast("Peça adicionada à sacola"); }
+          renderCart();
+          return;
+        }
+        var cp = e.target.closest("[data-copy-pix]");
+        if (cp) copyPix(cp);
+      });
+      byId("openCartTop").addEventListener("click", openCart);
+      byId("openCartBar").addEventListener("click", openCart);
+      byId("closeCart").addEventListener("click", closeCart);
+      byId("overlay").addEventListener("click", closeCart);
+      byId("lbClose").addEventListener("click", closeLightbox);
+      byId("lbPrev").addEventListener("click", function () { lbStep(-1); });
+      byId("lbNext").addEventListener("click", function () { lbStep(1); });
+      byId("lightbox").addEventListener("click", function (e) {
+        if (e.target === byId("lightbox")) closeLightbox();
+      });
+      var lbTouchX = null;
+      byId("lightbox").addEventListener("touchstart", function (e) {
+        lbTouchX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      byId("lightbox").addEventListener("touchend", function (e) {
+        if (lbTouchX === null) return;
+        var dx = e.changedTouches[0].clientX - lbTouchX;
+        lbTouchX = null;
+        if (Math.abs(dx) > 42) lbStep(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeLightbox(); closeCart(); }
+        if (!byId("lightbox").hidden) {
+          if (e.key === "ArrowRight") lbStep(1);
+          if (e.key === "ArrowLeft") lbStep(-1);
+        }
+      });
+      byId("searchInput").addEventListener("input", function (e) {
+        query = normText(e.target.value.trim());
+        applyFilter();
+      });
+
+      /* ---------- Inicialização (com rede de segurança) ----------
+         Se qualquer passo falhar num navegador interno antigo, a cliente
+         nunca fica numa página vazia: aparece o aviso com o atalho para o
+         WhatsApp da Mylla no lugar da vitrine. */
+      try {
+        byId("piecesPill").textContent = PRODUCTS.length + (PRODUCTS.length === 1 ? " peça única" : " peças únicas");
+        buildPills();
+        renderCart();
+        buildShelves(function () {
+          applyFilter();
+          renderCart();
+        });
+      } catch (err) {
+        var failNote = byId("shelvesNote");
+        if (failNote) {
+          failNote.innerHTML = 'A vitrine não carregou neste navegador. Toque para falar comigo no <a href="https://wa.me/' + WHATSAPP + '?text=Ol%C3%A1%2C%20Mylla!%20A%20vitrine%20do%20Bazar%20Castellani%20n%C3%A3o%20carregou%20para%20mim.">WhatsApp</a> que eu te mostro as peças por lá.';
+        }
+      }
+    </script>
+
+    <script>
+      /* ---------- Automação de reservas (Supabase) ----------
+         A vitrine lê o status ao vivo das peças: quando uma cliente conclui
+         o pedido pelo WhatsApp, as peças dela ficam RESERVADAS por 24 horas
+         para todas as visitantes. Se a Mylla não confirmar o pagamento nesse
+         prazo, a peça volta sozinha para a vitrine. Se o banco não responder,
+         a loja funciona como antes (nada quebra). */
+      (function () {
+        var SB_URL = "https://ekputyvvmqxozlbnccvo.supabase.co";
+        var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcHV0eXZ2bXF4b3psYm5jY3ZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjU5ODUsImV4cCI6MjExMjQwMTk4NX0.E13J74joFi_Yul2YgV8QL3yhriWGP4vEmkmBgNkMSgw";
+        if (!SB_URL || SB_URL.charAt(0) === "_") return;
+        var myReserved = {}; /* peças reservadas por ESTA cliente nesta visita */
+
+        function rpc(name, body, cb) {
+          try {
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", SB_URL + "/rest/v1/rpc/" + name, true);
+            xhr.setRequestHeader("apikey", SB_ANON);
+            xhr.setRequestHeader("Authorization", "Bearer " + SB_ANON);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.timeout = 9000;
+            xhr.onreadystatechange = function () {
+              if (xhr.readyState !== 4) return;
+              if (xhr.status >= 200 && xhr.status < 300) {
+                var data = null;
+                try { data = JSON.parse(xhr.responseText); } catch (e) {}
+                cb(null, data);
+              } else cb(new Error("http " + xhr.status));
+            };
+            xhr.onerror = function () { cb(new Error("rede")); };
+            xhr.ontimeout = function () { cb(new Error("timeout")); };
+            xhr.send(JSON.stringify(body || {}));
+          } catch (e) { cb(e); }
+        }
+
+        function markCardReserved(card) {
+          card.classList.add("reserved");
+          var media = card.querySelector(".carousel") || card.querySelector(".stacked");
+          if (media && !media.querySelector(".badge-reservada")) {
+            var b = document.createElement("span");
+            b.className = "badge-vendida badge-reservada";
+            b.textContent = "Reservada";
+            media.insertBefore(b, media.firstChild);
+          }
+          var add = card.querySelector("[data-add]");
+          if (add && add.parentNode) {
+            var nb = document.createElement("button");
+            nb.className = "add-btn reserved-btn";
+            nb.type = "button";
+            nb.disabled = true;
+            nb.setAttribute("aria-disabled", "true");
+            nb.textContent = "Reservada — aguardando pagamento";
+            add.parentNode.replaceChild(nb, add);
+          }
+          var t = card.querySelector("[data-offer-toggle]");
+          if (t && t.parentNode) t.parentNode.removeChild(t);
+          var ob = card.querySelector(".offer-box");
+          if (ob && ob.parentNode) ob.parentNode.removeChild(ob);
+        }
+
+        function refreshCard(p) {
+          var old = document.querySelector('.card[data-id="' + p.id + '"]');
+          if (!old || !old.parentNode) return;
+          if (p.sold) {
+            var shelf = old.closest ? old.closest(".shelf") : null;
+            old.parentNode.removeChild(old);
+            if (shelf) {
+              var rest = shelf.querySelectorAll(".card").length;
+              var cnt = shelf.querySelector(".shelf-count");
+              if (cnt) cnt.textContent = rest + (rest === 1 ? " peça" : " peças");
+              if (!rest) shelf.style.display = "none";
+            }
+            return;
+          }
+          var nc = buildCard(p);
+          if (p.reserved && !p.sold) markCardReserved(nc);
+          nc.style.display = old.style.display;
+          old.parentNode.replaceChild(nc, old);
+        }
+
+        function applyStatuses(rows) {
+          var map = {};
+          rows.forEach(function (r) { map[r.id] = r; });
+          var changed = false;
+          PRODUCTS.forEach(function (p) {
+            var row = map[p.id];
+            if (!row) return;
+            var eff = row.status;
+            if (eff === "reservada" && row.reserved_until &&
+                new Date(row.reserved_until).getTime() < Date.now()) eff = "disponivel";
+            var newSold = eff === "vendida";
+            var newRes = eff === "reservada" && !newSold && !myReserved[p.id];
+            if (newSold !== !!p.sold || newRes !== !!p.reserved) {
+              var wasInCart = !!cart[p.id];
+              p.sold = newSold;
+              p.reserved = newRes;
+              refreshCard(p);
+              changed = true;
+              if ((newSold || newRes) && wasInCart)
+                toast("Uma peça da sua sacola não está mais disponível");
+            }
+          });
+          if (changed) { renderCart(); applyFilter(); }
+        }
+
+        function syncStatuses(cb) {
+          rpc("status_publico", {}, function (err, rows) {
+            if (!err && rows && rows.length) applyStatuses(rows);
+            if (cb) cb(err);
+          });
+        }
+
+        /* Entrega e observação entram na mensagem do pedido. */
+        document.querySelectorAll('input[name="entrega"]').forEach(function (r) {
+          r.addEventListener("change", renderCart);
+        });
+        var obsInputEl = byId("obsInput");
+        if (obsInputEl) obsInputEl.addEventListener("input", renderCart);
+        ["nomeInput", "sobrenomeInput", "foneInput"].forEach(function (fid) {
+          var fel = byId(fid);
+          if (fel) fel.addEventListener("input", renderCart);
+        });
+
+        /* Ao concluir pelo WhatsApp: reserva as peças da sacola ANTES de abrir a conversa. */
+        var checkoutBtn = document.getElementById("checkoutBtn");
+        var reserving = false;
+        if (checkoutBtn) checkoutBtn.addEventListener("click", function (e) {
+          var ids = Object.keys(cart);
+          if (!ids.length || reserving) return;
+          var dadosOkClick = (byId("nomeInput") && byId("nomeInput").value.trim().length >= 2) && (byId("sobrenomeInput") && byId("sobrenomeInput").value.trim().length >= 2) && (byId("foneInput") && byId("foneInput").value.replace(/\D/g, "").length >= 10);
+          if (!dadosOkClick) { e.preventDefault(); toast("Falta preencher seu nome, sobrenome e WhatsApp 🙂"); return; }
+          e.preventDefault();
+          reserving = true;
+          var oldHtml = checkoutBtn.innerHTML;
+          checkoutBtn.innerHTML = "Reservando suas peças…";
+          checkoutBtn.classList.add("disabled");
+          var pending = ids.length, failed = [], finished = false;
+          function done() {
+            if (finished) return;
+            finished = true;
+            syncStatuses(function () {
+              renderCart();
+              var remaining = Object.keys(cart);
+              checkoutBtn.innerHTML = oldHtml;
+              checkoutBtn.classList.remove("disabled");
+              reserving = false;
+              if (remaining.length) {
+                if (failed.length) toast("Uma peça já tinha sido reservada; segui com as demais");
+                window.location.href = checkoutBtn.href;
+              } else {
+                toast("Poxa! Essas peças acabaram de ser reservadas por outra cliente");
+              }
+            });
+          }
+          var timer = setTimeout(done, 10000);
+          var cliNome = ((byId("nomeInput") ? byId("nomeInput").value.trim() : "") + " " + (byId("sobrenomeInput") ? byId("sobrenomeInput").value.trim() : "")).trim();
+          var cliFone = byId("foneInput") ? byId("foneInput").value.trim() : "";
+          ids.forEach(function (id) {
+            rpc("reservar_peca", { p_id: id }, function (err, res) {
+              if (!err && res === "ok") {
+                myReserved[id] = true;
+                rpc("registrar_cliente", { p_id: id, p_nome: cliNome, p_fone: cliFone }, function () {});
+              }
+              else if (!err) failed.push(id);
+              if (--pending === 0) { clearTimeout(timer); done(); }
+            });
+          });
+        });
+
+        setTimeout(syncStatuses, 1500);
+        setTimeout(syncStatuses, 5000);
+        setInterval(syncStatuses, 90000);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) syncStatuses();
+        });
+      })();
+    </script>
+  </body>
+</html>
