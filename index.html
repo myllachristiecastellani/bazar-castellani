@@ -247,6 +247,7 @@
       .size-label { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
       .size-chip { border: 1.5px solid var(--ink-soft); background: transparent; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; min-height: 36px; }
       .size-chip.on { background: var(--black); color: #fdf6e9; border-color: var(--black); }
+      .size-chip[disabled] { opacity: 0.45; text-decoration: line-through; cursor: default; }
       .card-desc { font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); margin: 0; }
       .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
       .price { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.65rem; font-weight: 700; color: var(--price-pop); line-height: 1; }
@@ -1804,8 +1805,7 @@
           photos: [
             { src: "img-05620beedba4.webp", alt: "Modelo vestindo a blusa terracota canelada de decote redondo, de frente, em fundo bege" },
             { src: "img-3d6b57892424.webp", alt: "Modelo vestindo a blusa terracota canelada, de costas" },
-            { src: "img-e1c3f950da68.webp", alt: "Blusa terracota canelada no cabide, vista de frente, pendurada em varão dourado" },
-            { src: "img-10e501f1f076.webp", alt: "Blusa terracota canelada no cabide, vista de costas, pendurada em varão dourado" }
+            { src: "img-e1c3f950da68.webp", alt: "Blusa terracota canelada no cabide, vista de frente, pendurada em varão dourado" }
           ]
         },
         {
@@ -2059,7 +2059,8 @@
           category: "Fitness", tag: "Fitness",
           size: "Tamanhos 36 · 38 · 40 · M", sizes: ["36", "38", "40", "M"],
           price: 20.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta que modela. Estoque: 2 peças no 36, 1 no 38, 2 no 40 e 1 no M.",
+          stock: {"36": 2, "38": 1, "40": 2, "M": 1},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta que modela.",
           photos: [
             { src: "img-58c25631e855.jpg", alt: "Shorts cinza mescla em modelo, vista de frente" },
             { src: "img-b0d93b87ac5f.jpg", alt: "Shorts cinza mescla em modelo, vista de costas" },
@@ -2101,7 +2102,8 @@
           category: "Fitness", tag: "Fitness",
           size: "Tamanhos P · M · G", sizes: ["P", "M", "G"],
           price: 20.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo. Estoque: 2 peças no P, 2 no M e 2 no G.",
+          stock: {"P": 2, "M": 2, "G": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo.",
           photos: [
             { src: "img-91d1793adf18.jpg", alt: "Shorts preto em modelo, vista de frente" },
             { src: "img-955903e94fbd.jpg", alt: "Shorts preto em modelo, vista de costas" },
@@ -2115,7 +2117,8 @@
           category: "Fitness", tag: "Fitness",
           size: "G",
           price: 20.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo. 2 peças no tamanho G.",
+          stock: {"G": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo.",
           photos: [
             { src: "img-30a609e2959e.webp", alt: "Shorts azul-marinho em modelo, vista de frente" },
             { src: "img-01f71a253132.webp", alt: "Shorts azul-marinho em modelo, vista de costas" },
@@ -2129,7 +2132,8 @@
           category: "Fitness", tag: "Fitness",
           size: "G",
           price: 20.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo. 2 peças no tamanho G.",
+          stock: {"G": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo.",
           photos: [
             { src: "img-d50a6eb3d29a.webp", alt: "Shorts azul royal em modelo, vista de frente" },
             { src: "img-498c2b72f817.webp", alt: "Shorts azul royal em modelo, vista de costas" },
@@ -2143,7 +2147,8 @@
           category: "Fitness", tag: "Fitness",
           size: "Tamanhos P · M · G · GG", sizes: ["P", "M", "G", "GG"],
           price: 29.99,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo, sem bolsos. Estoque: 4 peças no P (34/36), 8 no M (36/38), 1 no G (38/40) e 9 no GG (40/42).",
+          stock: {"P": 4, "M": 8, "G": 1, "GG": 9},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo, sem bolsos. P veste 34/36, M veste 36/38, G veste 38/40 e GG veste 40/42.",
           photos: [
             { src: "img-c0b48082b572.jpg", alt: "Legging cinza mescla em modelo, vista de frente" },
             { src: "img-af3ec209b8f0.jpg", alt: "Legging cinza mescla em modelo, vista de costas" },
@@ -2153,93 +2158,100 @@
         },
         {
           id: "shorts-mostarda-cuequinha",
-          name: "Shorts cuequinha mostarda",
+          name: "Shorts segunda pele mostarda",
           category: "Fitness", tag: "Fitness",
           size: "Único · 34/36",
           price: 8.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelo cuequinha. Tamanho único (34/36). 2 peças.",
+          stock: {"Único": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelagem segunda pele. Tamanho único (34/36).",
           photos: [
-            { src: "img-77d680dafe30.jpg", alt: "Shorts cuequinha mostarda em modelo, vista de frente" },
-            { src: "img-567ae1aa246a.jpg", alt: "Shorts cuequinha mostarda em modelo, vista de costas" },
-            { src: "img-a537254911fc.jpg", alt: "Shorts cuequinha mostarda no cabide, vista de frente" }
+            { src: "img-77d680dafe30.jpg", alt: "Shorts segunda pele mostarda em modelo, vista de frente" },
+            { src: "img-567ae1aa246a.jpg", alt: "Shorts segunda pele mostarda em modelo, vista de costas" },
+            { src: "img-a537254911fc.jpg", alt: "Shorts segunda pele mostarda no cabide, vista de frente" }
           ]
         },
         {
           id: "shorts-preto-cuequinha",
-          name: "Shorts cuequinha preto",
+          name: "Shorts segunda pele preto",
           category: "Fitness", tag: "Fitness",
           size: "Único · 34/36",
           price: 8.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelo cuequinha. Tamanho único (34/36). 2 peças.",
+          stock: {"Único": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelagem segunda pele. Tamanho único (34/36).",
           photos: [
-            { src: "img-31a3c9fb4409.webp", alt: "Shorts cuequinha preto em modelo, vista de frente" },
-            { src: "img-0d761612cec2.webp", alt: "Shorts cuequinha preto em modelo, vista de costas" },
-            { src: "img-01cecc19c7e4.webp", alt: "Shorts cuequinha preto no cabide, vista de frente" }
+            { src: "img-31a3c9fb4409.webp", alt: "Shorts segunda pele preto em modelo, vista de frente" },
+            { src: "img-0d761612cec2.webp", alt: "Shorts segunda pele preto em modelo, vista de costas" },
+            { src: "img-01cecc19c7e4.webp", alt: "Shorts segunda pele preto no cabide, vista de frente" }
           ]
         },
         {
           id: "shorts-cinza-cuequinha",
-          name: "Shorts cuequinha cinza mescla",
+          name: "Shorts segunda pele cinza mescla",
           category: "Fitness", tag: "Fitness",
           size: "Único · 34/36",
           price: 8.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelo cuequinha. Tamanho único (34/36). 4 peças.",
+          stock: {"Único": 4},
+          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelagem segunda pele. Tamanho único (34/36).",
           photos: [
-            { src: "img-1af9548089c5.webp", alt: "Shorts cuequinha cinza mescla em modelo, vista de frente" },
-            { src: "img-8e499ff7b800.webp", alt: "Shorts cuequinha cinza mescla em modelo, vista de costas" },
-            { src: "img-6f155a86fb36.webp", alt: "Shorts cuequinha cinza mescla no cabide, vista de frente" }
+            { src: "img-1af9548089c5.webp", alt: "Shorts segunda pele cinza mescla em modelo, vista de frente" },
+            { src: "img-8e499ff7b800.webp", alt: "Shorts segunda pele cinza mescla em modelo, vista de costas" },
+            { src: "img-6f155a86fb36.webp", alt: "Shorts segunda pele cinza mescla no cabide, vista de frente" }
           ]
         },
         {
           id: "shorts-azul-cuequinha",
-          name: "Shorts cuequinha azul royal",
+          name: "Shorts segunda pele azul royal",
           category: "Fitness", tag: "Fitness",
           size: "Único · 34/36",
           price: 8.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelo cuequinha. Tamanho único (34/36). 1 peça.",
+          stock: {"Único": 1},
+          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelagem segunda pele. Tamanho único (34/36).",
           photos: [
-            { src: "img-9e6826066343.webp", alt: "Shorts cuequinha azul royal em modelo, vista de frente" },
-            { src: "img-88d77e452fb1.webp", alt: "Shorts cuequinha azul royal em modelo, vista de costas" },
-            { src: "img-e5e7f2f3a305.webp", alt: "Shorts cuequinha azul royal no cabide, vista de frente" }
+            { src: "img-9e6826066343.webp", alt: "Shorts segunda pele azul royal em modelo, vista de frente" },
+            { src: "img-88d77e452fb1.webp", alt: "Shorts segunda pele azul royal em modelo, vista de costas" },
+            { src: "img-e5e7f2f3a305.webp", alt: "Shorts segunda pele azul royal no cabide, vista de frente" }
           ]
         },
         {
           id: "shorts-marinho-cuequinha",
-          name: "Shorts cuequinha azul-marinho",
+          name: "Shorts segunda pele azul-marinho",
           category: "Fitness", tag: "Fitness",
           size: "Único · 34/36",
           price: 8.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelo cuequinha. Tamanho único (34/36). 1 peça.",
+          stock: {"Único": 1},
+          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelagem segunda pele. Tamanho único (34/36).",
           photos: [
-            { src: "img-ba845100ab64.webp", alt: "Shorts cuequinha azul-marinho em modelo, vista de frente" },
-            { src: "img-9da7578ddea0.webp", alt: "Shorts cuequinha azul-marinho em modelo, vista de costas" },
-            { src: "img-e58ef55020a0.webp", alt: "Shorts cuequinha azul-marinho no cabide, vista de frente" }
+            { src: "img-ba845100ab64.webp", alt: "Shorts segunda pele azul-marinho em modelo, vista de frente" },
+            { src: "img-9da7578ddea0.webp", alt: "Shorts segunda pele azul-marinho em modelo, vista de costas" },
+            { src: "img-e58ef55020a0.webp", alt: "Shorts segunda pele azul-marinho no cabide, vista de frente" }
           ]
         },
         {
           id: "shorts-vinho-cuequinha",
-          name: "Shorts cuequinha vinho",
+          name: "Shorts segunda pele vinho",
           category: "Fitness", tag: "Fitness",
           size: "Único · 34/36",
           price: 8.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelo cuequinha. Tamanho único (34/36). 2 peças.",
+          stock: {"Único": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelagem segunda pele. Tamanho único (34/36).",
           photos: [
-            { src: "img-f046a8b322be.webp", alt: "Shorts cuequinha vinho em modelo, vista de frente" },
-            { src: "img-c3da58ba688e.webp", alt: "Shorts cuequinha vinho em modelo, vista de costas" },
-            { src: "img-ace1b706c941.webp", alt: "Shorts cuequinha vinho no cabide, vista de frente" }
+            { src: "img-f046a8b322be.webp", alt: "Shorts segunda pele vinho em modelo, vista de frente" },
+            { src: "img-c3da58ba688e.webp", alt: "Shorts segunda pele vinho em modelo, vista de costas" },
+            { src: "img-ace1b706c941.webp", alt: "Shorts segunda pele vinho no cabide, vista de frente" }
           ]
         },
         {
           id: "shorts-pink-cuequinha",
-          name: "Shorts cuequinha pink",
+          name: "Shorts segunda pele pink",
           category: "Fitness", tag: "Fitness",
           size: "Único · 34/36",
           price: 8.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelo cuequinha. Tamanho único (34/36). 1 peça.",
+          stock: {"Único": 1},
+          desc: "PEÇA NOVA, NUNCA USADA. Bem curtinho, perfeito pra usar por baixo de vestidos ou saias. Modelagem segunda pele. Tamanho único (34/36).",
           photos: [
-            { src: "img-d642d9f2f58c.webp", alt: "Shorts cuequinha pink em modelo, vista de frente" },
-            { src: "img-06fb1921ca85.webp", alt: "Shorts cuequinha pink em modelo, vista de costas" },
-            { src: "img-710e3e3ac15e.webp", alt: "Shorts cuequinha pink no cabide, vista de frente" }
+            { src: "img-d642d9f2f58c.webp", alt: "Shorts segunda pele pink em modelo, vista de frente" },
+            { src: "img-06fb1921ca85.webp", alt: "Shorts segunda pele pink em modelo, vista de costas" },
+            { src: "img-710e3e3ac15e.webp", alt: "Shorts segunda pele pink no cabide, vista de frente" }
           ]
         },
         {
@@ -2248,7 +2260,7 @@
           category: "Fitness", tag: "Fitness",
           size: "36/38",
           price: 20.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista com perna mais comprida, cintura alta com cós largo. 1 peça.",
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista com perna mais comprida, cintura alta com cós largo.",
           photos: [
             { src: "img-60b684d04f49.webp", alt: "Bermuda ciclista azul-marinho em modelo, vista de frente" },
             { src: "img-dc774f010378.webp", alt: "Bermuda ciclista azul-marinho em modelo, vista de costas" },
@@ -2262,7 +2274,7 @@
           category: "Fitness", tag: "Fitness",
           size: "36/38",
           price: 20.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista com perna mais comprida, cintura alta com cós largo. 1 peça.",
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista com perna mais comprida, cintura alta com cós largo.",
           photos: [
             { src: "img-50cce4f19fc6.webp", alt: "Bermuda ciclista cinza em modelo, vista de frente" },
             { src: "img-1aef18f2e2e6.webp", alt: "Bermuda ciclista cinza em modelo, vista de costas" },
@@ -2276,7 +2288,7 @@
           category: "Fitness", tag: "Fitness",
           size: "34/36",
           price: 35.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, saia evasê com shorts por baixo, cintura alta. 1 peça.",
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, saia evasê com shorts por baixo, cintura alta.",
           photos: [
             { src: "img-905a011ee20d.jpg", alt: "Short-saia preto em modelo, vista de frente" },
             { src: "img-8cecc7d0300a.jpg", alt: "Short-saia preto em modelo, vista de costas" },
@@ -2289,7 +2301,8 @@
           category: "Fitness", tag: "Fitness",
           size: "36/38",
           price: 20.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista com perna mais comprida, cintura alta com cós largo. 2 peças.",
+          stock: {"36/38": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista com perna mais comprida, cintura alta com cós largo.",
           photos: [
             { src: "img-32f8abb09902.jpg", alt: "Bermuda ciclista preta em modelo, vista de frente" },
             { src: "img-fb5ae16bf26b.jpg", alt: "Bermuda ciclista preta em modelo, vista de costas" },
@@ -2303,7 +2316,8 @@
           category: "Fitness", tag: "Fitness",
           size: "GG · plus size",
           price: 29.99,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista plus size, cintura alta com cós largo. 3 peças no GG.",
+          stock: {"GG": 3},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista plus size, cintura alta com cós largo.",
           photos: [
             { src: "img-3bf099d23d09.webp", alt: "Bermuda ciclista preta GG em modelo, vista de frente" },
             { src: "img-3152895bf66f.webp", alt: "Bermuda ciclista preta GG em modelo, vista de costas" },
@@ -2317,7 +2331,7 @@
           category: "Fitness", tag: "Fitness",
           size: "GG · plus size",
           price: 29.99,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista plus size, cintura alta com cós largo. 1 peça no GG.",
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista plus size, cintura alta com cós largo.",
           photos: [
             { src: "img-822e7706bc12.webp", alt: "Bermuda ciclista cinza mescla GG em modelo, vista de frente" },
             { src: "img-6c8a812e2d78.webp", alt: "Bermuda ciclista cinza mescla GG em modelo, vista de costas" },
@@ -2331,7 +2345,7 @@
           category: "Fitness", tag: "Fitness",
           size: "GG · plus size",
           price: 29.99,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista plus size, cintura alta com cós largo. 1 peça no GG.",
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, modelo ciclista plus size, cintura alta com cós largo.",
           photos: [
             { src: "img-2c2b340f7517.webp", alt: "Bermuda ciclista azul-marinho GG em modelo, vista de frente" },
             { src: "img-7e0e12e05601.webp", alt: "Bermuda ciclista azul-marinho GG em modelo, vista de costas" },
@@ -2345,7 +2359,8 @@
           category: "Fitness", tag: "Fitness",
           size: "M",
           price: 40.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta e bolso lateral na perna. 2 peças no tamanho M.",
+          stock: {"M": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta e bolso lateral na perna.",
           photos: [
             { src: "img-dc57c72ededa.webp", alt: "Calça cinza mescla com bolso em modelo, vista de frente" },
             { src: "img-dbfc270d6614.webp", alt: "Calça cinza mescla com bolso em modelo, vista de costas" },
@@ -2358,7 +2373,8 @@
           category: "Fitness", tag: "Fitness",
           size: "P",
           price: 30.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo, lisa e super confortável. 2 peças no tamanho P.",
+          stock: {"P": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo, lisa e super confortável.",
           photos: [
             { src: "img-fda8d39c6cef.webp", alt: "Calça legging azul royal em modelo, vista de frente" },
             { src: "img-fa40e51a1d14.webp", alt: "Calça legging azul royal em modelo, vista de costas" },
@@ -2372,7 +2388,8 @@
           category: "Fitness", tag: "Fitness",
           size: "Tamanhos M · G · GG", sizes: ["M", "G", "GG"],
           price: 35.00,
-          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo, lisa e super confortável. Estoque: 3 peças no M, 2 no G e 2 no GG.",
+          stock: {"M": 3, "G": 2, "GG": 2},
+          desc: "PEÇA NOVA, NUNCA USADA. Suplex, cintura alta com cós largo, lisa e super confortável.",
           photos: [
             { src: "img-f52c7e866d12.webp", alt: "Calça legging preta em modelo, vista de frente" },
             { src: "img-a54429e44148.webp", alt: "Calça legging preta em modelo, vista de costas" },
@@ -2397,6 +2414,19 @@
       }
       function cartIds() { return Object.keys(cart); }
       var selectedSize = {};
+      var unitStatus = {}; /* unidade -> status, preenchido pela sincronização */
+      function unitId(pid, size, i) { return pid + "|" + size + "|" + i; }
+      function sizeAvail(p, size) {
+        if (!p.stock) return 1;
+        var total = p.stock[size] || 0, taken = 0;
+        for (var i = 1; i <= total; i++) { var st = unitStatus[unitId(p.id, size, i)]; if (st && st !== "disponivel") taken++; }
+        return total - taken;
+      }
+      function fixedSize(p) {
+        if (!p.stock || p.sizes) return null;
+        var ks = Object.keys(p.stock);
+        return ks.length === 1 ? ks[0] : null;
+      }
       var PHOTO_EXT = {"bermuda-azul-royal": "webp", "bermuda-ciclista-branca": "jpg", "biblia-croco": "jpg", "blusa-ombro-vazado": "webp", "blusa-terracota": "jpg", "blusa-terracota-canelada": "webp", "blusa-trico-preta": "jpg", "body-choker-offwhite": "jpg", "body-choker-terracota": "jpg", "body-preto": "jpg", "body-terracota-frente-unica": "jpg", "brincos-dourados": "jpg", "brincos-dourados-curvos": "jpg", "brincos-dourados-flor": "jpg", "brincos-dourados-ondulados": "jpg", "brincos-dourados-ovais-cupula": "jpg", "brincos-dourados-redondos": "jpg", "calca-branca-alfaiataria": "jpg", "calca-cetim-terracota": "jpg", "calca-jeans-wide-leg-hering": "jpg", "calca-pantalona-bege": "jpg", "calca-pantalona-marrom": "jpg", "calca-pantalona-offwhite": "jpg", "colar-duplo": "jpg", "colar-riviera": "jpg", "colete-alfaiataria-preto": "jpg", "colete-blazer-preto": "jpg", "colete-lapela-preto": "jpg", "colete-longo-bege": "jpg", "conjunto-azul-acinzentado": "jpg", "conjunto-azul-claro": "jpg", "conjunto-brinco-pingente": "jpg", "conjunto-colar-brincos-laco": "jpg", "conjunto-fitness-rosa": "jpg", "conjunto-fitness-terracota": "webp", "conjunto-marinho": "webp", "conjunto-rosa-canelado": "webp", "conjunto-rose": "jpg", "conjunto-verde": "jpg", "conjunto-vermelho": "webp", "faixa-azul-clara": "jpg", "faixa-azul-estreita": "jpg", "faixa-azul-larga": "jpg", "faixa-preta-ricca": "jpg", "faixa-preta-riccafit": "jpg", "faixa-verde-agua": "jpg", "jaqueta-cortavento": "webp", "jaqueta-ziper-cropped": "webp", "legging-bordo": "webp", "legging-cinza": "webp", "legging-pink": "webp", "legging-terracota": "webp", "legging-verde-bolsos": "webp", "macacao-caramelo-fitness": "jpg", "macacao-marrom-fitness": "jpg", "macacao-marrom-tiras-fitness": "webp", "macacao-offwhite-linho": "jpg", "macacao-petroleo-fitness": "jpg", "macacao-verde-flare": "webp", "macaquinho-fitness-azul": "jpg", "macaquinho-fitness-preto": "webp", "oculos-grau-preto": "jpg", "oculos-preto": "jpg", "oculos-tartaruga": "webp", "pijama-nude": "webp", "regata-alcinha-branca": "webp", "regata-alcinha-preta": "webp", "regata-branca-hering": "jpg", "regata-tule-preta": "webp", "relogio-lince": "jpg", "saia-cetim-rosa-claro": "jpg", "saia-midi-rosa-pink": "jpg", "saia-organza-perolas": "jpg", "touca-cetim-preta": "jpg", "tule-bege-curta": "webp", "tule-branca": "webp", "tule-nude-longa": "webp", "tule-preta-curta": "webp", "tule-preta-longa": "webp", "vestido-amarelo-claro": "jpg", "vestido-branco-tomara-que-caia": "jpg", "vestido-chemise-preto": "jpg", "vestido-longo-branco": "jpg", "vestido-marrom-um-ombro": "jpg", "vestido-preto-faixa-branca": "jpg", "vestido-preto-gola-alta": "jpg", "vestido-preto-trico-canelado": "jpg", "vestido-rosa-camadas": "jpg", "vestido-salmao-gola-alta": "jpg", "vestido-turquesa-lacos": "jpg", "vestido-verde-canelado": "jpg"};
       function photoUrl(p) {
         return "https://bazarcastellani.netlify.app/fotos/" + p.id + "." + (PHOTO_EXT[p.id] || "webp");
@@ -2511,7 +2541,7 @@
 
           var sizePicker = (p.sizes && !p.sold)
             ? '<div class="size-picker"><span class="size-label">Escolha o tamanho:</span>' +
-              p.sizes.map(function (s) { return '<button type="button" class="size-chip" data-size="' + s + '">' + s + '</button>'; }).join("") + '</div>'
+              p.sizes.map(function (s) { var dis = p.stock && sizeAvail(p, s) <= 0; var on = selectedSize[p.id] === s; return '<button type="button" class="size-chip' + (on ? ' on' : '') + '"' + (dis ? ' disabled' : '') + ' data-size="' + s + '">' + s + '</button>'; }).join("") + '</div>'
             : "";
 
           card.innerHTML =
@@ -2904,7 +2934,9 @@
           var prod = productById(id);
           if (prod && prod.sold) { toast("Esta peça já foi vendida"); return; }
           if (prod && prod.reserved) { toast("Esta peça está reservada no momento"); return; }
+          if (prod && prod.stock && !cart[id] && !selectedSize[id]) { var fsx = fixedSize(prod); if (fsx) selectedSize[id] = fsx; }
           if (prod && prod.sizes && !cart[id] && !selectedSize[id]) { toast("Escolha o tamanho da peça primeiro"); return; }
+          if (prod && prod.stock && !cart[id] && selectedSize[id] && sizeAvail(prod, selectedSize[id]) <= 0) { toast("Esse tamanho acabou de esgotar"); return; }
           if (cart[id]) { delete cart[id]; toast("Peça removida da sacola"); }
           else { cart[id] = true; toast("Peça adicionada à sacola"); }
           renderCart();
@@ -2977,6 +3009,7 @@
         var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrcHV0eXZ2bXF4b3psYm5jY3ZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjU5ODUsImV4cCI6MjExMjQwMTk4NX0.E13J74joFi_Yul2YgV8QL3yhriWGP4vEmkmBgNkMSgw";
         if (!SB_URL || SB_URL.charAt(0) === "_") return;
         var myReserved = {}; /* peças reservadas por ESTA cliente nesta visita */
+        var myUnit = {}; /* produto com estoque -> unidade reservada por ESTA cliente */
 
         function rpc(name, body, cb) {
           try {
@@ -3047,9 +3080,31 @@
 
         function applyStatuses(rows) {
           var map = {};
-          rows.forEach(function (r) { map[r.id] = r; });
+          rows.forEach(function (r) {
+            map[r.id] = r;
+            var e = r.status;
+            if (e === "reservada" && r.reserved_until &&
+                new Date(r.reserved_until).getTime() < Date.now()) e = "disponivel";
+            unitStatus[r.id] = e;
+          });
           var changed = false;
           PRODUCTS.forEach(function (p) {
+            if (p.stock) {
+              var sig = Object.keys(p.stock).map(function (s) { return sizeAvail(p, s); }).join(",");
+              var exh = Object.keys(p.stock).every(function (s) { return sizeAvail(p, s) <= 0; });
+              if (sig !== p._availsig) {
+                var first = p._availsig === undefined;
+                p._availsig = sig;
+                var wasIn = !!cart[p.id];
+                if (exh && !myUnit[p.id]) {
+                  if (!p.sold) { p.sold = true; refreshCard(p); changed = true; if (wasIn && !first) toast("Uma peça da sua sacola não está mais disponível"); }
+                } else {
+                  if (p.sold && !exh) p.sold = false;
+                  refreshCard(p); changed = true;
+                }
+              }
+              return;
+            }
             var row = map[p.id];
             if (!row) return;
             var eff = row.status;
@@ -3123,10 +3178,24 @@
           var cliNome = ((byId("nomeInput") ? byId("nomeInput").value.trim() : "") + " " + (byId("sobrenomeInput") ? byId("sobrenomeInput").value.trim() : "")).trim();
           var cliFone = byId("foneInput") ? byId("foneInput").value.trim() : "";
           ids.forEach(function (id) {
-            rpc("reservar_peca", { p_id: id }, function (err, res) {
+            var prod = productById(id);
+            var targetId = id;
+            if (prod && prod.stock) {
+              var sz = selectedSize[id] || fixedSize(prod);
+              var tot = (sz && prod.stock[sz]) || 0, found = null, hasRows = false;
+              for (var ui = 1; ui <= tot; ui++) {
+                var uid = unitId(id, sz, ui);
+                if (unitStatus[uid]) { hasRows = true; if (unitStatus[uid] === "disponivel" && !found) found = uid; }
+              }
+              if (!hasRows) { if (--pending === 0) { clearTimeout(timer); done(); } return; }
+              if (!found) { failed.push(id); if (--pending === 0) { clearTimeout(timer); done(); } return; }
+              targetId = found;
+            }
+            rpc("reservar_peca", { p_id: targetId }, function (err, res) {
               if (!err && res === "ok") {
-                myReserved[id] = true;
-                rpc("registrar_cliente", { p_id: id, p_nome: cliNome, p_fone: cliFone }, function () {});
+                myReserved[targetId] = true;
+                if (targetId !== id) myUnit[id] = targetId;
+                rpc("registrar_cliente", { p_id: targetId, p_nome: cliNome, p_fone: cliFone }, function () {});
               }
               else if (!err) failed.push(id);
               if (--pending === 0) { clearTimeout(timer); done(); }
