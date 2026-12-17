@@ -271,6 +271,31 @@
       .add-btn.sold-btn { background: #a79b84; color: #fff; cursor: not-allowed; opacity: 0.95; }
       .add-btn.sold-btn:active { background: #a79b84; }
       .badge-reservada { background: #8a5a13; }
+      .badge-novo {
+        position: absolute; top: 12px; left: 12px; z-index: 4;
+        background: #7a1a30; color: #fff; font-size: 0.8rem; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 7px 13px; border-radius: 999px; border: 1px solid #fff;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+      }
+      .card-urgency { color: #a4133c; font-weight: 700; font-size: 0.88rem; margin: 2px 0 0; }
+      .trustbar {
+        text-align: center; padding: 12px 16px; font-size: 0.92rem; font-weight: 600;
+        color: var(--gold-deep); background: var(--bg-soft); letter-spacing: 0.02em;
+      }
+      .sizebar {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 10px 16px 2px; max-width: 1100px; margin: 0 auto;
+      }
+      .sizebar .sizebar-label { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+      .wa-float {
+        position: fixed; right: 16px; bottom: 18px; z-index: 40;
+        display: inline-flex; align-items: center; gap: 8px;
+        background: #1faa55; color: #fff; font-weight: 700; font-size: 0.95rem;
+        padding: 13px 18px; border-radius: 999px; text-decoration: none;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      }
+      .wa-float:active { background: #178a44; }
       .card.reserved .track img, .card.reserved .stacked img { filter: grayscale(0.25); }
       .add-btn.reserved-btn { background: #c8a15c; color: #fff; cursor: not-allowed; opacity: 0.95; }
       .add-btn.reserved-btn:active { background: #c8a15c; }
@@ -563,6 +588,8 @@
       <p class="hero-lead">Peças do meu closet, selecionadas com carinho — e cada uma é única: quando vende, não tem outra igual. Todas as peças são minhas, do meu closet: tamanho médio, vestem 38 — conforme a modelagem, umas vestem mais soltinhas e outras mais justinhas. Monte sua sacola aqui na loja, envie o pedido pelo WhatsApp e garanta a sua pagando no Pix.</p>
     </section>
 
+    <div class="trustbar">+ de 40 peças já vendidas &nbsp;·&nbsp; Peças únicas: vendeu, acabou &nbsp;·&nbsp; Pagamento no Pix &nbsp;·&nbsp; Retirada no Riverside</div>
+
     <div class="filterbar">
       <div class="filterbar-in">
         <div class="pills" id="pills" role="group" aria-label="Filtrar por categoria"></div>
@@ -573,6 +600,11 @@
           <span class="bag-count" id="cartCount">0</span>
         </button>
       </div>
+    </div>
+
+    <div class="sizebar" id="sizebar">
+      <span class="sizebar-label">Meu tamanho:</span>
+      <div class="pills" id="sizePills" role="group" aria-label="Filtrar por tamanho"></div>
     </div>
 
     <div class="section-head" id="pecas">
@@ -2399,8 +2431,8 @@
         }
       ];
 
-      var SHELF_ORDER = ["Roupas", "Fitness", "Joias", "Óculos", "Livros", "Acessórios"];
-      var PILL_ORDER = ["Roupas", "Fitness", "Joias", "Óculos", "Livros", "Acessórios"];
+      var SHELF_ORDER = ["Acessórios", "Roupas", "Fitness", "Joias", "Óculos", "Livros"];
+      var PILL_ORDER = ["Acessórios", "Roupas", "Fitness", "Joias", "Óculos", "Livros"];
 
       var cart = {}; // id -> true (peças únicas: 1 unidade de cada)
 
@@ -2477,6 +2509,7 @@
 
       /* ---------- Vitrine: grades por categoria ---------- */
       var activeCat = "todas";
+      var activeSize = "";
       var query = "";
 
       function normText(s) {
@@ -2499,12 +2532,42 @@
         return (comma > 12 ? first.slice(0, comma) : first.slice(0, 44).trim()) + "…";
       }
 
+      function productSizes(p) {
+        if (p.sizes) return p.sizes.slice();
+        var fs = fixedSize(p);
+        if (fs) return [fs];
+        var t = p.size || "";
+        if (t.indexOf("nico") !== -1) return ["Único"];
+        if (t.indexOf("Médio") !== -1 || t.indexOf("Medio") !== -1) return ["M"];
+        var toks = t.split(/[^A-Za-z]+/), out = [];
+        toks.forEach(function (tk) { if (["PP","P","M","G","GG"].indexOf(tk) !== -1 && out.indexOf(tk) === -1) out.push(tk); });
+        return out;
+      }
+      function totalLeft(p) {
+        if (!p.stock) return null;
+        var sum = 0;
+        Object.keys(p.stock).forEach(function (k) { sum += sizeAvail(p, k); });
+        return sum;
+      }
+      function urgencyText(p) {
+        if (p.sold || !p.stock) return "";
+        var left = totalLeft(p);
+        if (left === 1) {
+          var only = Object.keys(p.stock).filter(function (k) { return sizeAvail(p, k) > 0; });
+          return only.length === 1 ? "Última no tamanho " + only[0] + "!" : "Última peça!";
+        }
+        if (left === 2) return "Só restam 2!";
+        return "";
+      }
+      function isNewPiece(p) { return (p.desc || "").indexOf("PEÇA NOVA") === 0; }
+
       function buildCard(p) {
           var card = document.createElement("article");
           card.className = "card" + (p.sold ? " sold" : "");
           card.setAttribute("data-cat", p.category);
           card.setAttribute("data-id", p.id);
           card.setAttribute("data-search", normText(p.name + " " + p.category + " " + p.tag + " " + p.desc));
+          card.setAttribute("data-sizes", productSizes(p).join(","));
 
           var media;
           if (p.layout === "stacked") {
@@ -2513,7 +2576,7 @@
             }).join("");
             media =
               '<div class="stacked">' +
-                (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
+                (p.sold ? '<span class="badge-vendida">Vendida</span>' : (isNewPiece(p) ? '<span class="badge-novo">Novo</span>' : '')) +
                 stackedImgs +
                 '<span class="real-tag">Foto real da peça</span>' +
               "</div>";
@@ -2533,7 +2596,7 @@
             media =
               '<div class="carousel">' +
                 counter +
-                (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
+                (p.sold ? '<span class="badge-vendida">Vendida</span>' : (isNewPiece(p) ? '<span class="badge-novo">Novo</span>' : '')) +
                 '<div class="track">' + slides + "</div>" + arrows +
                 '<div class="dots">' + dots + "</div>" +
               "</div>";
@@ -2551,6 +2614,7 @@
               '<h3 class="card-name">' + p.name + "</h3>" +
               '<p class="card-line">' + shortLine(p) + "</p>" +
               '<div class="card-meta">' + p.size + "</div>" + sizePicker +
+              (urgencyText(p) ? '<p class="card-urgency">' + urgencyText(p) + "</p>" : "") +
               '<p class="card-desc">' + p.desc + "</p>" +
               '<div class="price-row"><span class="price">' + fmt(p.price) + '</span><span class="price-note">no Pix</span></div>' +
               (p.sold
@@ -2744,6 +2808,28 @@
         });
       }
 
+      function buildSizePills() {
+        var wrap = byId("sizePills");
+        if (!wrap) return;
+        var sizes = ["", "P", "M", "G", "GG", "Único"];
+        sizes.forEach(function (sz) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill" + (sz === activeSize ? " on" : "");
+          b.textContent = sz === "" ? "Todos" : sz;
+          b.setAttribute("data-size-key", sz);
+          b.addEventListener("click", function () {
+            activeSize = sz;
+            wrap.querySelectorAll(".pill").forEach(function (el) {
+              el.classList.toggle("on", el.getAttribute("data-size-key") === activeSize);
+            });
+            applyFilter();
+            anchorToShelves();
+          });
+          wrap.appendChild(b);
+        });
+      }
+
       function applyFilter() {
         var anyVisible = false;
         var visibleTotal = 0;
@@ -2752,7 +2838,8 @@
           shelf.querySelectorAll(".card").forEach(function (card) {
             var okCat = activeCat === "todas" || card.getAttribute("data-cat") === activeCat;
             var okQ = !query || card.getAttribute("data-search").indexOf(query) !== -1;
-            var show = okCat && okQ;
+            var okSize = !activeSize || (card.getAttribute("data-sizes") || "").split(",").indexOf(activeSize) !== -1;
+            var show = okCat && okQ && okSize;
             card.style.display = show ? "" : "none";
             if (show) visible++;
           });
@@ -2984,6 +3071,7 @@
       try {
         byId("piecesPill").textContent = PRODUCTS.length + (PRODUCTS.length === 1 ? " peça única" : " peças únicas");
         buildPills();
+        buildSizePills();
         renderCart();
         buildShelves(function () {
           applyFilter();
@@ -3211,5 +3299,9 @@
         });
       })();
     </script>
+    <a class="wa-float" href="https://wa.me/5599982171707?text=Ol%C3%A1%2C%20Mylla!%20Estou%20no%20Bazar%20Castellani%20e%20quero%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" aria-label="Tirar dúvida no WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.8-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.7 1.7-1.4.2-.7.2-1.2.1-1.4 0-.1-.2-.2-.5-.3z"/></svg>
+      Dúvida? Chama aqui
+    </a>
   </body>
 </html>
