@@ -570,7 +570,6 @@
     <div class="topinfo">
       <div class="topinfo-pills">
         <span class="info-pill"><i></i><span id="piecesPill">91 peças únicas</span></span>
-        <span class="info-pill"><i></i>Tudo tamanho médio · veste 38</span>
         <span class="info-pill"><i></i>Pagamento só no Pix</span>
         <span class="info-pill"><i></i>Retirada no Riverside · Teresina e na Lafeme · Paraibano</span>
       </div>
@@ -578,14 +577,14 @@
 
     <section class="hero">
       <div class="hero-photo">
-        <img src="img-e363c4989300.jpg" alt="Retrato de Mylla Christie, de suéter bege de gola alta com botões dourados, sentada em poltrona creme, dona do Bazar Castellani" />
+        <img src="img-9bc9fe19cbea.jpg" alt="Mylla Christie de vestido longo bordô, cabelos cacheados soltos, em frente a uma árvore de Natal iluminada, dona do Bazar Castellani" />
         <div class="hero-caption">
           <p class="eyebrow">Bazar · Peças Únicas</p>
           <h1>Bazar Castellani</h1>
           <p class="by">by Mylla Christie</p>
         </div>
       </div>
-      <p class="hero-lead">Peças do meu closet, selecionadas com carinho — e cada uma é única: quando vende, não tem outra igual. Todas as peças são minhas, do meu closet: tamanho médio, vestem 38 — conforme a modelagem, umas vestem mais soltinhas e outras mais justinhas. Monte sua sacola aqui na loja, envie o pedido pelo WhatsApp e garanta a sua pagando no Pix.</p>
+      <p class="hero-lead">Peças selecionadas com carinho — e cada uma é única: quando vende, não tem outra igual. Tem peças do meu closet e peças novinhas, em vários tamanhos: é só filtrar pelo seu tamanho ali embaixo. Monte sua sacola aqui na loja, envie o pedido pelo WhatsApp e garanta a sua pagando no Pix.</p>
     </section>
 
     <div class="trustbar">+ de 40 peças já vendidas &nbsp;·&nbsp; Peças únicas: vendeu, acabou &nbsp;·&nbsp; Pagamento no Pix &nbsp;·&nbsp; Retirada no Riverside</div>
@@ -2431,8 +2430,8 @@
         }
       ];
 
-      var SHELF_ORDER = ["Acessórios", "Roupas", "Fitness", "Joias", "Óculos", "Livros"];
-      var PILL_ORDER = ["Acessórios", "Roupas", "Fitness", "Joias", "Óculos", "Livros"];
+      var SHELF_ORDER = ["Joias", "Óculos", "Livros", "Roupas", "Fitness", "Acessórios"];
+      var PILL_ORDER = ["Joias", "Óculos", "Livros", "Roupas", "Fitness", "Acessórios"];
 
       var cart = {}; // id -> true (peças únicas: 1 unidade de cada)
 
@@ -2576,7 +2575,7 @@
             }).join("");
             media =
               '<div class="stacked">' +
-                (p.sold ? '<span class="badge-vendida">Vendida</span>' : (isNewPiece(p) ? '<span class="badge-novo">Novo</span>' : '')) +
+                (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
                 stackedImgs +
                 '<span class="real-tag">Foto real da peça</span>' +
               "</div>";
@@ -2596,7 +2595,7 @@
             media =
               '<div class="carousel">' +
                 counter +
-                (p.sold ? '<span class="badge-vendida">Vendida</span>' : (isNewPiece(p) ? '<span class="badge-novo">Novo</span>' : '')) +
+                (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
                 '<div class="track">' + slides + "</div>" + arrows +
                 '<div class="dots">' + dots + "</div>" +
               "</div>";
