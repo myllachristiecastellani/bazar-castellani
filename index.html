@@ -278,6 +278,15 @@
         padding: 7px 13px; border-radius: 999px; border: 1px solid #fff;
         box-shadow: 0 3px 10px rgba(0,0,0,0.28);
       }
+      .badge-premium {
+        position: absolute; top: 12px; left: 12px; z-index: 4;
+        background: #b08d4a; color: #fff; font-size: 0.8rem; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 7px 13px; border-radius: 999px; border: 1px solid #fff;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+      }
+      .pill.premium-pill { border-color: #b08d4a; color: #8a6a2a; font-weight: 700; }
+      .pill.premium-pill.on { background: #b08d4a; color: #fff; }
       .card-urgency { color: #a4133c; font-weight: 700; font-size: 0.88rem; margin: 2px 0 0; }
       .trustbar {
         text-align: center; padding: 12px 16px; font-size: 0.92rem; font-weight: 600;
@@ -2419,7 +2428,7 @@
       ];
 
       var SHELF_ORDER = ["Joias", "Óculos", "Livros", "Roupas", "Fitness", "Acessórios"];
-      var PILL_ORDER = ["Joias", "Óculos", "Roupas", "Fitness", "Acessórios"];
+      var PILL_ORDER = ["Peças Premium", "Joias", "Óculos", "Roupas", "Fitness", "Acessórios"];
 
       var cart = {}; // id -> true (peças únicas: 1 unidade de cada)
 
@@ -2552,6 +2561,7 @@
           var card = document.createElement("article");
           card.className = "card" + (p.sold ? " sold" : "");
           card.setAttribute("data-cat", p.category);
+          card.setAttribute("data-premium", p.price > 60 ? "1" : "");
           card.setAttribute("data-id", p.id);
           card.setAttribute("data-search", normText(p.name + " " + p.category + " " + p.tag + " " + p.desc));
           card.setAttribute("data-sizes", productSizes(p).join(","));
@@ -2564,6 +2574,7 @@
             media =
               '<div class="stacked">' +
                 (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
+                (p.price > 60 ? '<span class="badge-premium">Premium</span>' : '') +
                 stackedImgs +
                 '<span class="real-tag">Foto real da peça</span>' +
               "</div>";
@@ -2584,6 +2595,7 @@
               '<div class="carousel">' +
                 counter +
                 (p.sold ? '<span class="badge-vendida">Vendida</span>' : '') +
+                (p.price > 60 ? '<span class="badge-premium">Premium</span>' : '') +
                 '<div class="track">' + slides + "</div>" + arrows +
                 '<div class="dots">' + dots + "</div>" +
               "</div>";
@@ -2780,7 +2792,7 @@
         items.forEach(function (item) {
           var b = document.createElement("button");
           b.type = "button";
-          b.className = "pill" + (item.key === activeCat ? " on" : "");
+          b.className = "pill" + (item.key === "Peças Premium" ? " premium-pill" : "") + (item.key === activeCat ? " on" : "");
           b.textContent = item.label;
           b.setAttribute("data-cat-key", item.key);
           b.addEventListener("click", function () {
@@ -2823,7 +2835,7 @@
         document.querySelectorAll(".shelf").forEach(function (shelf) {
           var visible = 0;
           shelf.querySelectorAll(".card").forEach(function (card) {
-            var okCat = activeCat === "todas" || card.getAttribute("data-cat") === activeCat;
+            var okCat = activeCat === "todas" || card.getAttribute("data-cat") === activeCat || (activeCat === "Peças Premium" && card.getAttribute("data-premium") === "1");
             var okQ = !query || card.getAttribute("data-search").indexOf(query) !== -1;
             var okSize = !activeSize || (card.getAttribute("data-sizes") || "").split(",").indexOf(activeSize) !== -1;
             var show = okCat && okQ && okSize;
